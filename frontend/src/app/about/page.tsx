@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import clsx from "clsx";
 import { Photo } from "@/components/ui/photo";
+import { Decor } from "@/components/ui/decor";
 import { Arrow, JoinBand, PageHero, SectionHead } from "@/components/ui/bits";
 import { VALUES } from "@/lib/content";
 import { SITE } from "@/lib/site";
@@ -80,8 +81,8 @@ export default function AboutPage() {
       </section>
 
       {/* Story */}
-      <section className="section bg-soft" aria-labelledby="story-title">
-        <div className="wrap">
+      <section className="section relative overflow-hidden bg-soft !pb-0" aria-labelledby="story-title">
+        <div className="wrap relative">
           <SectionHead
             title={<span id="story-title">From one expo to an organisation</span>}
             lead="SITEO did not start on paper. It started in a hall full of people who wanted the work to continue after the expo ended."
@@ -97,6 +98,7 @@ export default function AboutPage() {
             ))}
           </ol>
         </div>
+        <Decor id="decor-caravan" className="!relative mx-auto mt-[clamp(3rem,6vw,6rem)] aspect-[5/1] w-[min(100%,100rem)]" />
       </section>
 
       {/* Community */}

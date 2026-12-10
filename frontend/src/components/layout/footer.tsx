@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { SiteoLogo } from "@/components/brand/logo";
+import { Decor } from "@/components/ui/decor";
 import { CONTACT, NAV, SITE, whatsappLink } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-white">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-12 md:py-20">
+    <footer className="bg-white">
+      <Decor id="decor-skyline" className="!relative mx-auto block aspect-[6/1] w-[min(100%,100rem)]" />
+      <div className="wrap grid gap-12 border-t border-line py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-5">
           <SiteoLogo className="w-[150px]" />
           <p className="mt-6 max-w-sm text-ink-2">{SITE.fullName}. {SITE.tagline}</p>

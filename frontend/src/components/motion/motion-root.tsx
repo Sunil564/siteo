@@ -93,6 +93,26 @@ export function MotionRoot() {
         },
       });
 
+      // Decorative illustrations: one quiet entrance each, never on a loop.
+      gsap.utils.toArray<HTMLElement>("[data-decor]").forEach((el) => {
+        const kind = el.dataset.decor;
+        const from =
+          kind === "draw"
+            ? { opacity: 0, clipPath: "inset(0 100% 0 0)" }
+            : kind === "drop"
+              ? { opacity: 0, y: -24 }
+              : { opacity: 0, y: 20, scale: 0.97 };
+        const to =
+          kind === "draw"
+            ? { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 1.6, ease: "power2.inOut" }
+            : { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: "expo.out" };
+        gsap.fromTo(el, from, {
+          ...to,
+          scrollTrigger: { trigger: el, start: "top 92%", once: true },
+          onComplete: () => el.setAttribute("data-revealed", ""),
+        });
+      });
+
       // Colour-block wipes
       gsap.utils.toArray<HTMLElement>("[data-block-group]").forEach((group) => {
         const blocks = group.querySelectorAll("[data-block-reveal]");

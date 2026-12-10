@@ -1,6 +1,8 @@
 import Link from "next/link";
 import clsx from "clsx";
 import { Photo } from "@/components/ui/photo";
+import { Decor } from "@/components/ui/decor";
+import { HeroSlider } from "@/components/home/hero-slider";
 import { Arrow, FiveWords, JoinBand, SectionHead } from "@/components/ui/bits";
 import { AREAS, ARMS, EXPO, GOALS, POSTS, PROJECTS, formatDate } from "@/lib/content";
 import { SITE } from "@/lib/site";
@@ -8,37 +10,8 @@ import { SITE } from "@/lib/site";
 export default function Home() {
   return (
     <>
-      {/* ---------- Hero ---------- */}
-      <section className="relative flex min-h-[100svh] items-center pt-[var(--header-h)]">
-        <div className="wrap grid items-center gap-12 py-12 lg:grid-cols-12 lg:gap-10 lg:py-16">
-          <div className="lg:col-span-7">
-            <p data-hero-item className="font-medium text-ink-2">
-              Seervi International Trade &amp; Education Organization
-            </p>
-            <h1 data-hero-item className="t-hero mt-6">
-              Education, trade and community for Seervi families everywhere
-            </h1>
-            <p data-hero-item className="t-lead mt-7">
-              SITEO helps Seervi students study further, businesses grow and elders live well, across India and the world. It began at
-              Seervi Business Expo 2026, where more than 11,000 people came in two days.
-            </p>
-            <div data-hero-item className="mt-9 flex flex-wrap gap-3">
-              <Link href="/contact" className="btn btn-primary">
-                Join SITEO <Arrow />
-              </Link>
-              <Link href="/what-we-do" className="btn btn-ghost">
-                See what we do
-              </Link>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-5 grid-rows-[repeat(6,minmax(0,1fr))] gap-3 lg:col-span-5 lg:h-[min(68vh,620px)]" aria-label="Moments from SITEO and the expo">
-            <Photo id="hero-expo-crowd" priority className="col-span-3 row-span-6 min-h-[300px] lg:min-h-0" data-hero-item />
-            <Photo id="hero-students" priority className="col-span-2 row-span-3" />
-            <Photo id="hero-business" priority className="col-span-2 row-span-3" />
-          </div>
-        </div>
-      </section>
+      {/* ---------- Hero: three full-screen slides ---------- */}
+      <HeroSlider />
 
       {/* ---------- Motto + five words ---------- */}
       <section className="section bg-soft" aria-labelledby="motto-title">
@@ -52,9 +25,12 @@ export default function Home() {
                 {SITE.mottoHi}
               </p>
             </div>
-            <p className="t-lead lg:col-span-5" data-reveal>
-              {SITE.mottoEn} Each colour in the SITEO logo stands for one of them.
-            </p>
+            <div className="lg:col-span-5">
+              <Decor id="decor-stepwell" className="!relative mb-6 ml-auto hidden aspect-[5/4] w-[min(100%,20rem)] lg:block" />
+              <p className="t-lead" data-reveal>
+                {SITE.mottoEn} Each colour in the SITEO logo stands for one of them.
+              </p>
+            </div>
           </div>
           <div className="mt-12 md:mt-16">
             <FiveWords />
@@ -75,6 +51,7 @@ export default function Home() {
                 <Link href="/what-we-do" className="btn btn-ghost mt-8" data-reveal>
                   See all ten pillars <Arrow />
                 </Link>
+                <Decor id="decor-banyan" className="!relative mt-12 hidden aspect-square w-[min(100%,17rem)] lg:block" />
               </div>
             </div>
             <ul className="grid gap-5 lg:col-span-8">
@@ -101,8 +78,9 @@ export default function Home() {
       </section>
 
       {/* ---------- Expo 2026 ---------- */}
-      <section className="section bg-soft" aria-labelledby="expo-title">
-        <div className="wrap">
+      <section className="section relative overflow-hidden bg-soft" aria-labelledby="expo-title">
+        <Decor id="decor-toran" className="!relative mx-auto -mt-[clamp(5rem,8vw,10rem)] mb-[clamp(2rem,4vw,4rem)] aspect-[6/1] w-[min(100%,64rem)]" />
+        <div className="wrap relative">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <SectionHead
               className="lg:col-span-7"
@@ -162,7 +140,8 @@ export default function Home() {
 
       {/* ---------- Flagship projects ---------- */}
       <section className="section bg-soft" aria-labelledby="projects-title">
-        <div className="wrap">
+        <div className="wrap relative">
+          <Decor id="decor-jharokha" className="right-[clamp(20px,4vw,6rem)] top-0 hidden aspect-[3/4] w-[clamp(7rem,11vw,12rem)] md:block" />
           <SectionHead
             tone="blue"
             title={<span id="projects-title">Two flagship projects</span>}
@@ -190,8 +169,8 @@ export default function Home() {
       </section>
 
       {/* ---------- Goals 2031 ---------- */}
-      <section className="section" aria-labelledby="goals-title">
-        <div className="wrap">
+      <section className="section relative overflow-hidden !pb-0" aria-labelledby="goals-title">
+        <div className="wrap relative">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <SectionHead
               className="lg:col-span-7"
@@ -212,6 +191,7 @@ export default function Home() {
             ))}
           </ul>
         </div>
+        <Decor id="decor-horizon" className="!relative mx-auto mt-[clamp(3rem,6vw,6rem)] aspect-[5/1] w-[min(100%,100rem)]" />
       </section>
 
       {/* ---------- News ---------- */}

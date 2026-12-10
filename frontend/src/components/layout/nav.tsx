@@ -44,9 +44,9 @@ export function Nav() {
         scrolled || open ? "bg-white/92 shadow-[0_1px_0_var(--line)] backdrop-blur-md" : "bg-transparent",
       )}
     >
-      <div className="wrap flex h-[72px] items-center justify-between gap-6">
+      <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
         <Link href="/" className="flex min-h-[44px] shrink-0 items-center gap-3" aria-label="SITEO home">
-          <SiteoLogo className="w-[118px]" title="SITEO" />
+          <SiteoLogo className="w-[7.5rem]" title="SITEO" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -92,7 +92,7 @@ export function Nav() {
       <div
         id="mobile-menu"
         className={clsx(
-          "fixed inset-x-0 bottom-0 top-[72px] bg-white transition-[opacity,visibility] duration-300 lg:hidden",
+          "fixed inset-x-0 bottom-0 top-[var(--header-h)] bg-white transition-[opacity,visibility] duration-300 lg:hidden",
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >

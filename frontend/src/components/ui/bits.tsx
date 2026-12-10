@@ -3,6 +3,7 @@ import clsx from "clsx";
 import type { Tone } from "@/lib/photos";
 import { FIVE_WORDS, WAYS_TO_JOIN } from "@/lib/content";
 import { whatsappLink } from "@/lib/site";
+import { Decor } from "./decor";
 
 export function Arrow({ className }: { className?: string }) {
   return (
@@ -101,6 +102,7 @@ export function JoinBand() {
                 Contact the team <Arrow />
               </Link>
             </div>
+            <Decor id="decor-diya" className="!relative mt-12 hidden aspect-square w-[clamp(6rem,9vw,10rem)] lg:block" />
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
             {WAYS_TO_JOIN.map((w) => (
