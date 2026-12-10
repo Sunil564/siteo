@@ -8,7 +8,7 @@ import type { PhotoId } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Seervi Business Expo 2026",
-  description: "Highlights from Seervi Business Expo 2026 in Tumkur, Karnataka: 11,000+ visitors, 50+ exhibitors and six industry zones over two days.",
+  description: "Highlights from Seervi Business Expo 2026 in Tumkur, Karnataka: 11,000+ visitors, 70+ exhibitors and six industry zones over two days.",
 };
 
 const GALLERY: { id: PhotoId; span: string }[] = [
@@ -40,7 +40,7 @@ export default function ExpoPage() {
           <ul className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {EXPO.stats.map((s) => (
               <li key={s.label} className={clsx("rounded-[var(--radius)] bg-surface p-6 md:p-8", `tone-${s.tone}`)} data-reveal>
-                <span className="t-num block text-[clamp(2.6rem,5vw,4.2rem)] text-[var(--tone-ink)]" data-count={s.value} data-suffix={s.suffix}>
+                <span className="t-num block text-[clamp(2.4rem,4.2vw,3.6rem)] text-[var(--tone-ink)]" data-count={s.value} data-suffix={s.suffix}>
                   {s.value.toLocaleString("en-IN")}{s.suffix}
                 </span>
                 <span className="mt-3 block font-medium text-ink-2">{s.label}</span>

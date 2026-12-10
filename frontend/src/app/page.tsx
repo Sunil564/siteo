@@ -120,7 +120,7 @@ export default function Home() {
           <ul className="mt-12 grid grid-cols-2 gap-3 md:mt-16 lg:grid-cols-4">
             {EXPO.stats.map((s) => (
               <li key={s.label} className={clsx("rounded-[var(--radius)] bg-white p-6 md:p-8", `tone-${s.tone}`)} data-reveal>
-                <span className="t-num block text-[clamp(2.6rem,5vw,4.2rem)] text-[var(--tone-ink)]" data-count={s.value} data-suffix={s.suffix}>
+                <span className="t-num block text-[clamp(2.4rem,4.2vw,3.6rem)] text-[var(--tone-ink)]" data-count={s.value} data-suffix={s.suffix}>
                   {s.value.toLocaleString("en-IN")}
                   {s.suffix}
                 </span>

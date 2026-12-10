@@ -125,7 +125,7 @@ export const EXPO = {
   theme: "Connect, network, grow",
   stats: [
     { value: 11000, suffix: "+", label: "visitors", tone: "orange" as Tone },
-    { value: 50, suffix: "+", label: "exhibitors", tone: "pink" as Tone },
+    { value: 70, suffix: "+", label: "exhibitors", tone: "pink" as Tone },
     { value: 6, suffix: "", label: "industry zones", tone: "blue" as Tone },
     { value: 2, suffix: "", label: "days of business", tone: "teal" as Tone },
   ],

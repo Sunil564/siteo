@@ -7,7 +7,8 @@ export const SITE = {
   tagline: "An initiative of the Seervi Samaj, for education, enterprise and community.",
   mottoHi: "एकता से शक्ति, शक्ति से समृद्धि",
   mottoEn: "From unity comes strength, and from strength, prosperity.",
-  builtBy: "Code&Clicks",
+  builtBy: "WYRD Designs",
+  builtByUrl: "https://wyrddesigns.in",
 };
 
 export const CONTACT = {

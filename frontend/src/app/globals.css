@@ -219,7 +219,7 @@ a.card:hover, .card-hover:hover {
 
 /* ---------- Photo frames ---------- */
 .frame { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
-.frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
 a:hover .frame img, .frame:hover img { transform: scale(1.025); }
 
 /* ---------- Sections ---------- */

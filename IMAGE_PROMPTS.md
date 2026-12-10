@@ -10,29 +10,30 @@ Every picture on the site is a named slot in `frontend/src/lib/photos.ts`. Until
 
 ---
 
-## A. Expo photos (from the Seervi Expo 2026 Drive folder)
+## A. Expo photos (done)
 
-Pick these from the real expo photos once they are uploaded. Landscape unless noted.
+Picked from the Seervi Expo 2026 Drive folder ("123"), with the social-post header and footer cropped off, resized and compressed. To swap one, replace the file in `frontend/public/photos/` with the same name.
 
-| Slot id | What to pick | Shape |
+| Slot id | Source file | Where it shows |
 |---|---|---|
-| `hero-expo-crowd` | The busiest, happiest hall shot: lots of people, daylight, faces visible | Portrait, 4:5 |
-| `hero-business` | Two people shaking hands or talking at a stall | Landscape, 4:3 |
-| `expo-stage` | The main stage during the business sessions or the SITEO launch | Wide, 21:9 |
-| `expo-drone` | The best drone shot of the grounds | Wide, 16:9 |
-| `expo-stalls` | A row of exhibitor stalls with visitors | Landscape, 4:3 |
-| `expo-candid-1` | Families walking through the expo | Landscape |
-| `expo-candid-2` | An exhibitor explaining a product | Landscape |
-| `expo-candid-3` | Guests at the SITEO launch session | Landscape |
-| `expo-candid-4` | Young people at the startup zone | Landscape |
-| `expo-candid-5` | Women entrepreneurs at their stall | Landscape |
-| `expo-candid-6` | Agriculture and organic zone | Portrait |
-| `expo-candid-7` | Community elders at the expo | Wide |
-| `expo-candid-8` | Crowd at the closing session | Wide |
+| `hero-expo-crowd` | 14.jpg (elder in red safa) | Home hero, large |
+| `hero-students` | 34.jpg (students with certificates) | Home hero |
+| `hero-business` | 3.jpg (two members on stage) | Home hero |
+| `expo-stage` | IMG_2226.JPG (group on main stage) | Home expo section, Expo page banner |
+| `expo-drone` | IMG_2023.JPG (packed session hall) | Home expo section, Expo gallery |
+| `expo-stalls` | 76.jpg (exhibitors at stall) | Home expo section |
+| `expo-candid-1` to `-8` | 79, 75, 57, 82, 46, 9, 68, 83 | Expo page gallery |
+| `about-community` | 8.jpg (members at a stall) | About page |
+| `about-youth` | 40.jpg (students on stage) | About page |
+| `work-skills` | 81.jpg (volunteers in uniform) | What we do |
+| `work-women` | 44.jpg (woman leader with student) | What we do |
+| `join-volunteers` | IMG_E2186.JPG (organising team) | About page |
 
 ---
 
 ## B. Images to generate
+
+Still needed: **`project-bhavan`** and **`project-village`** (the two concept visuals, prompts at the end of this section). The other prompts are optional, if you ever want a generated picture instead of an expo photo.
 
 Paste each prompt as it is into your image tool (Midjourney, Ideogram, GPT image, Flux, Higgsfield, etc.). All of them share one look: bright, natural daylight, warm and optimistic, real people, no text in the image. Avoid dark or moody results.
 

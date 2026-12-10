@@ -71,4 +71,4 @@ uvicorn app.main:app --reload
 ```
 
 ---
-Powered by Code&Clicks.
+Website by [WYRD Designs](https://wyrddesigns.in).
