@@ -1,51 +1,47 @@
-import type { Metadata } from "next";
-import { Fraunces, Inter, Noto_Sans_Devanagari } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Figtree, Mukta, Poppins } from "next/font/google";
 import "./globals.css";
+import { Preloader } from "@/components/brand/preloader";
+import { MotionRoot } from "@/components/motion/motion-root";
+import { Nav } from "@/components/layout/nav";
+import { Footer } from "@/components/layout/footer";
+import { SITE } from "@/lib/site";
 
-// Display serif (§4) - Fraunces for character while staying institutional.
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const body = Figtree({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const hindi = Mukta({ subsets: ["devanagari", "latin"], weight: ["400", "600", "700"], variable: "--font-hindi", display: "swap" });
+const logo = Poppins({ subsets: ["latin"], weight: ["600"], variable: "--font-logo", display: "swap" });
 
-// Body / UI sans (§4).
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-// Devanagari for bilingual headings (§4).
-const notoDevanagari = Noto_Sans_Devanagari({
-  variable: "--font-noto-devanagari",
-  subsets: ["devanagari", "latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
+const description =
+  "SITEO is the Seervi community's platform for education, trade, employment and service, across India and worldwide. It grew out of Seervi Business Expo 2026.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://siteo.in"),
-  title: {
-    default: "SITEO - Seervi International Trade & Education Organization",
-    template: "%s · SITEO",
-  },
-  description:
-    "SITEO is a community-first organization for trade, education, and development - a permanent platform for the Seervi community and beyond.",
+  metadataBase: new URL(SITE.url),
+  title: { default: "SITEO | Seervi International Trade & Education Organization", template: "%s | SITEO" },
+  description,
+  openGraph: { title: "SITEO", description, url: SITE.url, siteName: "SITEO", locale: "en_IN", type: "website", images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", title: "SITEO", description, images: ["/og.jpg"] },
+  icons: { icon: "/icon.svg" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
+
+// Hide reveal targets before first paint, only when motion is allowed.
+const motionScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')}catch(e){}`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body
-        className={`${fraunces.variable} ${inter.variable} ${notoDevanagari.variable}`}
-      >
-        {children}
+    <html lang="en-IN" className={`${display.variable} ${body.variable} ${hindi.variable} ${logo.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
+      </head>
+      <body>
+        <a href="#main" className="skip">Skip to content</a>
+        <Preloader />
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
+        <MotionRoot />
       </body>
     </html>
   );

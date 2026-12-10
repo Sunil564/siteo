@@ -1,19 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
-import { Menu, X } from "lucide-react";
-import { navLinks, org } from "@/lib/site";
-import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
-import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
+import clsx from "clsx";
+import { SiteoLogo } from "@/components/brand/logo";
+import { NAV } from "@/lib/site";
 
 export function Nav() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -22,101 +21,108 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock body scroll while the mobile overlay is open.
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
+    const lenis = window.__lenis;
+    if (open) {
+      lenis?.stop();
+      document.body.style.overflow = "hidden";
+    } else {
+      lenis?.start();
       document.body.style.overflow = "";
-    };
+    }
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+
   return (
-    <>
     <header
-      className={cn(
-        "sticky top-0 z-50 bg-surface/95 backdrop-blur transition-shadow duration-300",
-        scrolled && "border-b border-border shadow-[0_2px_16px_-8px_rgba(14,59,46,0.25)]",
+      className={clsx(
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300",
+        scrolled || open ? "bg-white/92 shadow-[0_1px_0_var(--line)] backdrop-blur-md" : "bg-transparent",
       )}
     >
-      <Container
-        className={cn(
-          "flex items-center justify-between transition-[height] duration-300",
-          scrolled ? "h-14 md:h-16" : "h-16 md:h-20",
-        )}
-      >
-        <Link href="/" aria-label={`${org.name} home`} className="flex items-center">
-          <Image
-            src="/siteo-logo.jpg"
-            alt="SITEO"
-            width={1600}
-            height={400}
-            priority
-            className="h-6 w-auto md:h-7"
-          />
+      <div className="wrap flex h-[72px] items-center justify-between gap-6">
+        <Link href="/" className="flex min-h-[44px] shrink-0 items-center gap-3" aria-label="SITEO home">
+          <SiteoLogo className="w-[118px]" title="SITEO" />
         </Link>
 
-        {/* Desktop links */}
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
-          {navLinks.map((link) => {
-            const active = pathname === link.href || pathname.startsWith(link.href + "/");
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "text-base transition-colors hover:text-brand-green",
-                  active ? "font-medium text-brand-green" : "text-ink-muted",
-                )}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          {NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={clsx(
+                "relative rounded-lg px-3.5 py-2.5 text-[0.975rem] font-medium transition-colors",
+                isActive(item.href) ? "text-ink" : "text-ink-2 hover:bg-surface hover:text-ink",
+              )}
+            >
+              {item.label}
+              {isActive(item.href) && (
+                <span className="absolute inset-x-3.5 -bottom-0.5 h-[3px] bg-[linear-gradient(90deg,var(--pink),var(--blue),var(--orange),var(--purple),var(--teal))]" />
+              )}
+            </Link>
+          ))}
         </nav>
 
-        <div className="hidden md:block">
-          <Button href="/membership" size="sm">
-            Get Involved
-          </Button>
+        <div className="flex items-center gap-2">
+          <Link href="/contact" className="btn btn-primary hidden sm:inline-flex">
+            Join SITEO
+          </Link>
+          <button
+            type="button"
+            className="relative flex size-12 items-center justify-center rounded-lg hover:bg-surface lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className="relative block h-3.5 w-5">
+              <span className={clsx("absolute left-0 h-0.5 w-5 bg-ink transition-transform duration-300", open ? "top-1.5 rotate-45" : "top-0")} />
+              <span className={clsx("absolute left-0 top-1.5 h-0.5 w-5 bg-ink transition-opacity duration-200", open && "opacity-0")} />
+              <span className={clsx("absolute left-0 h-0.5 w-5 bg-ink transition-transform duration-300", open ? "top-1.5 -rotate-45" : "top-3")} />
+            </span>
+          </button>
         </div>
-
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          className="flex size-11 items-center justify-center text-brand-green md:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X className="size-6" /> : <Menu className="size-6" />}
-        </button>
-      </Container>
-    </header>
-
-    {/* Mobile full-screen overlay. Rendered as a SIBLING of <header> (not a
-        child) so the header's backdrop-blur does not become its containing
-        block and collapse the fixed positioning. Opaque, full viewport. */}
-    {open && (
-      <div className="fixed inset-0 z-40 bg-surface md:hidden">
-        <Container className="flex flex-col gap-1 px-6 pb-8 pt-20">
-          <nav aria-label="Mobile" className="flex flex-col">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="flex min-h-14 items-center border-b border-border text-h4 text-brand-green"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-          <Button href="/membership" className="mt-8 w-full" onClick={() => setOpen(false)}>
-            Get Involved
-          </Button>
-        </Container>
       </div>
-    )}
-    </>
+
+      <div
+        id="mobile-menu"
+        className={clsx(
+          "fixed inset-x-0 bottom-0 top-[72px] bg-white transition-[opacity,visibility] duration-300 lg:hidden",
+          open ? "visible opacity-100" : "invisible opacity-0",
+        )}
+      >
+        <nav aria-label="Mobile" className="wrap flex h-full flex-col pb-8 pt-6">
+          <ul className="flex flex-col">
+            {[{ href: "/", label: "Home" }, ...NAV, { href: "/contact", label: "Contact" }].map((item, i) => (
+              <li
+                key={item.href}
+                className="border-b border-line"
+                style={{
+                  transform: open ? "none" : "translateY(10px)",
+                  opacity: open ? 1 : 0,
+                  transition: `transform 400ms var(--ease-out) ${open ? i * 40 : 0}ms, opacity 400ms var(--ease-out) ${open ? i * 40 : 0}ms`,
+                }}
+              >
+                <Link
+                  href={item.href}
+                  className="t-h3 flex min-h-[60px] items-center"
+                  aria-current={pathname === item.href ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/contact" className="btn btn-primary mt-auto w-full">
+            Join SITEO
+          </Link>
+        </nav>
+      </div>
+    </header>
   );
 }

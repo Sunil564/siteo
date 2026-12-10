@@ -1,121 +1,36 @@
-/**
- * Site content + config. Pages assemble from this; copy is bilingual per the
- * brand voice (§2). Icons come from a single family (lucide) per §7.
- */
-import {
-  Building2,
-  BookOpen,
-  HandHeart,
-  Handshake,
-  GraduationCap,
-  Rocket,
-  Store,
-  TrendingUp,
-  Users,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
+// Site-wide facts and contacts. One place to change them.
 
-export const org = {
+export const SITE = {
   name: "SITEO",
   fullName: "Seervi International Trade & Education Organization",
-  tagline: "समाज के व्यापार, शिक्षा एवं विकास का संगठित मंच",
-  taglineEn: "A community platform for trade, education, and development",
-  domain: "siteo.in",
+  url: "https://siteo.in",
+  tagline: "An initiative of the Seervi Samaj, for education, enterprise and community.",
+  mottoHi: "एकता से शक्ति, शक्ति से समृद्धि",
+  mottoEn: "From unity comes strength, and from strength, prosperity.",
+  builtBy: "Code&Clicks",
 };
 
-export const contact = {
-  phone: "+91 70264 97770",
-  phoneHref: "tel:+917026497770",
-  whatsappHref: "https://wa.me/917026497770",
-  instagram: "siteo.official.in",
-  instagramHref: "https://www.instagram.com/siteo.official.in",
-  email: "support@siteo.in",
-  emailHref: "mailto:support@siteo.in",
+export const CONTACT = {
+  phoneDisplay: "+91 99000 83036",
+  phoneHref: "tel:+919900083036",
+  whatsappNumber: "919900083036",
+  email: "seervibusinessexpo@gmail.com",
+  instagram: "seervibusinessexpo",
+  instagramHref: "https://instagram.com/seervibusinessexpo",
+  region: "Karnataka, India",
 };
 
-export type NavLink = { label: string; href: string };
+export function whatsappLink(message: string) {
+  return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
 
-export const navLinks: NavLink[] = [
-  { label: "About", href: "/about" },
-  { label: "Initiatives", href: "/initiatives" },
-  { label: "Events", href: "/events" },
-  { label: "Membership", href: "/membership" },
-  { label: "Contact", href: "/contact" },
-];
+export const NAV = [
+  { href: "/about", label: "About" },
+  { href: "/what-we-do", label: "What we do" },
+  { href: "/expo-2026", label: "Expo 2026" },
+  { href: "/events", label: "Events" },
+  { href: "/news", label: "News" },
+] as const;
 
-export const footerLinks: { title: string; links: NavLink[] }[] = [
-  {
-    title: "Organization",
-    links: [
-      { label: "About", href: "/about" },
-      { label: "Initiatives", href: "/initiatives" },
-      { label: "Seervi Capital", href: "/seervi-capital" },
-      { label: "Chapters", href: "/chapters" },
-    ],
-  },
-  {
-    title: "Get Involved",
-    links: [
-      { label: "Events", href: "/events" },
-      { label: "Membership", href: "/membership" },
-      { label: "Enquiry", href: "/enquiry" },
-      { label: "Contact", href: "/contact" },
-    ],
-  },
-  {
-    title: "Legacy",
-    links: [
-      { label: "Events Archive", href: "/events/archive" },
-      { label: "Seervi Expo 2026", href: "/events/archive/seervi-expo-2026" },
-    ],
-  },
-];
-
-export const legalLinks: NavLink[] = [
-  { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
-];
-
-export type Pillar = { icon: LucideIcon; title: string; titleHi: string; body: string };
-
-export const pillars: Pillar[] = [
-  {
-    icon: Handshake,
-    title: "Trade & Commerce",
-    titleHi: "व्यापार एवं वाणिज्य",
-    body: "Connecting businesses and opening markets across the community.",
-  },
-  {
-    icon: GraduationCap,
-    title: "Education & Skill",
-    titleHi: "शिक्षा एवं कौशल",
-    body: "Backing students and building industry-ready skills.",
-  },
-  {
-    icon: Users,
-    title: "Community",
-    titleHi: "समुदाय",
-    body: "Welfare, connection, and belonging at every stage of life.",
-  },
-];
-
-export type FocusArea = { icon: LucideIcon; title: string; body: string };
-
-export const focusAreas: FocusArea[] = [
-  { icon: Store, title: "Seervi Expo", body: "The flagship community trade exhibition." },
-  { icon: Wrench, title: "Skill Development", body: "Industry-aligned training for real livelihoods." },
-  { icon: BookOpen, title: "Education Support", body: "Guidance for students pursuing higher education." },
-  { icon: Rocket, title: "Startup Incubation", body: "Mentoring and momentum for new founders." },
-  { icon: HandHeart, title: "Senior Citizen Village", body: "A planned wellness community for elders." },
-  { icon: TrendingUp, title: "Trade Promotion", body: "Networks and directories that grow trade." },
-  { icon: Handshake, title: "CSR", body: "Social responsibility that gives back with intent." },
-  { icon: Building2, title: "Community Development", body: "Institutions built to last for generations." },
-];
-
-/** Static expo headline stats (§6) - hardcoded, not from any database. */
-export const expoStats = [
-  { value: "11,000+", label: "Attendees" },
-  { value: "6+", label: "Industry Zones" },
-  { value: "50+", label: "Exhibitors" },
-];
+// Kutumb is reserved: flip to true when the family register goes live.
+export const FEATURES = { kutumb: false };

@@ -11,6 +11,19 @@ codebase/
 └── SITEO_BUILD_PLAN.md
 ```
 
+## Frontend: brand website redesign (Dec 2026)
+
+`frontend/` is the new SITEO brand site, rebuilt from scratch in a light style built on the logo's five colours.
+
+- Next.js 15 App Router, Tailwind 4, GSAP + ScrollTrigger, Lenis smooth scroll. Every page is static.
+- Fonts: Bricolage Grotesque (headings), Figtree (body), Mukta (Hindi), Poppins (logo letters).
+- Copy and data: `frontend/src/lib/content.ts`. Contacts: `frontend/src/lib/site.ts`.
+- Photos: named slots in `frontend/src/lib/photos.ts`. Prompts and the photo list are in [`IMAGE_PROMPTS.md`](./IMAGE_PROMPTS.md).
+- The preloader from the previous build is kept (`components/brand/preloader.tsx`), recoloured. Preview it with `?preloader`.
+- `/kutumb` is reserved and hidden. Event registration and the admin panel come later; the old admin UI is in git history on `main`.
+
+Run locally: `cd frontend && npm install && npm run dev`.
+
 ## Build status
 
 | Phase | Scope | Status |
