@@ -47,8 +47,8 @@ export const PHOTOS = {
   "join-volunteers": { alt: "The expo volunteer and organising team together", source: "expo", src: "/photos/join-volunteers.jpg", tone: "purple" },
 
   // Flagship projects (concept visuals, to generate: see IMAGE_PROMPTS.md)
-  "project-bhavan": { alt: "Concept view of SITEO Bhavan, the head office and hostel building", source: "generate", src: null, tone: "blue" },
-  "project-village": { alt: "Concept view of the SITEO Senior Citizen Village near the Cauvery", source: "generate", src: null, tone: "teal" },
+  "project-bhavan": { alt: "Concept view of SITEO Bhavan, the head office and hostel building", source: "generate", src: "/photos/project-bhavan.jpg", tone: "blue" },
+  "project-village": { alt: "Concept view of the SITEO Senior Citizen Village near the Cauvery", source: "generate", src: "/photos/project-village.jpg", tone: "teal" },
 } satisfies Record<string, PhotoSlotDef>;
 
 export type PhotoId = keyof typeof PHOTOS;
