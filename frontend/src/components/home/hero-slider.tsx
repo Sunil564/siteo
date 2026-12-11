@@ -13,12 +13,9 @@ const SLIDES = [
   { id: "expo", label: "Expo 2026", tone: "orange" },
 ] as const;
 
-// Faint background for slide 1: the three artworks side by side.
-const TRIPTYCH = [
-  { d: "/art/hero-education-desktop.jpg", m: "/art/hero-education-mobile.jpg" },
-  { d: "/art/hero-trade-desktop.jpg", m: "/art/hero-trade-mobile.jpg" },
-  { d: "/art/hero-community-desktop.jpg", m: "/art/hero-community-mobile.jpg" },
-];
+// Slide 1 artwork: one full-bleed image (prompt in ART_PROMPTS.md, "hero-siteo").
+// Set READY to true once /public/art/hero-siteo-desktop.jpg and -mobile.jpg exist.
+const SITEO_ART = { desktop: "/art/hero-siteo-desktop.jpg", mobile: "/art/hero-siteo-mobile.jpg", ready: false };
 
 /**
  * Full-screen hero, two slides that crossfade:
@@ -73,15 +70,19 @@ export function HeroSlider() {
       data-paused={paused || still ? "" : undefined}
     >
       {/* ---- 1. SITEO: simple and direct ---- */}
-      <div {...slideProps(0)}>
-        <div className="hero-triptych" aria-hidden>
-          {TRIPTYCH.map((t) => (
-            <picture key={t.d}>
-              <source media="(min-width: 768px)" srcSet={t.d} />
-              <img src={t.m} alt="" fetchPriority="high" />
+      <div {...slideProps(0)} data-on-art={SITEO_ART.ready ? "" : undefined}>
+        {SITEO_ART.ready && (
+          <div className="hero-full-art">
+            <picture>
+              <source media="(min-width: 768px)" srcSet={SITEO_ART.desktop} />
+              <img
+                src={SITEO_ART.mobile}
+                alt="A Seervi family across three generations at dusk, with a soft map of India glowing behind them"
+                fetchPriority="high"
+              />
             </picture>
-          ))}
-        </div>
+          </div>
+        )}
         <div className="wrap hero-slide-body">
           <div className="hero-slide-copy">
             <p className="hero-slide-label" {...hi(0)}>

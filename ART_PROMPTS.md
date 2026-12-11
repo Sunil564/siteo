@@ -8,7 +8,21 @@ Every prompt is complete, so copy the whole block. They share one style, which i
 
 ---
 
-## Hero slides (full screen, edge to edge)
+## Hero slide 1: `hero-siteo` (one image, full screen)
+
+This replaces the three artworks on the first hero slide. The site places white text over the **left side** on desktop and the **top** on phones, so those areas must be calm and fairly dark.
+
+**Desktop (16:9, about 2560 × 1440):**
+```
+Cinematic, photorealistic, warm and emotional image at golden-hour dusk on a rooftop terrace in a Rajasthani town, with soft lights coming on across the rooftops below. On the RIGHT half: three generations of one Seervi family stand close together, seen from slightly behind and to the side, looking out at the horizon. A grandfather in a white dhoti-kurta and a red bandhani safa rests his hand on the shoulder of his granddaughter, about 18, holding a college admission letter and books to her chest. Her father, in a simple shirt with a work bag on his shoulder, has an arm around the grandmother in a lehariya odhni, and a small grandson holds her hand. Faces lit softly by the warm sunset, quiet pride and hope. In the deep blue-violet evening sky above them, very faint and subtle, the outline of the map of India is traced by tiny glowing points of light like distant lamps, connected by fine golden threads, the brightest points in Rajasthan and Karnataka, suggesting a family spread across the country and still connected. The LEFT 45% of the frame is calm, darker dusk sky and soft out-of-focus rooftops with no people and no detail, for white headline text. Natural skin tones, shallow depth of field, 35 mm lens, rich warm and deep blue colour grade, gentle film grain. No text, no letters, no logos, no watermark, no border.
+```
+Midjourney: `--ar 16:9 --style raw`
+
+**Phone version:** use the same prompt, but replace "On the RIGHT half" with "In the LOWER half", and "The LEFT 45% of the frame is calm…" with "The TOP 50% of the frame is calm darker dusk sky, with the faint map of India of glowing points…". Use `--ar 9:16`.
+
+---
+
+## Hero slides (earlier artwork, no longer used on slide 1)
 
 All the text on these slides is written by the website, so the image must have **no words at all**. Each slide needs two versions:
 - **Desktop:** 16:9 landscape, about 2560 × 1440. The **left 45% stays almost empty**, because the headline sits there.

@@ -45,7 +45,7 @@ export function Nav() {
           "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300",
           scrolled || open
             ? "bg-white/92 shadow-[0_1px_0_var(--line)] backdrop-blur-md"
-            : "bg-transparent",
+            : "bg-white/85 backdrop-blur-md",
         )}
       >
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">

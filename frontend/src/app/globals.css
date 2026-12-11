@@ -296,30 +296,29 @@ a:hover .frame img, .frame:hover img { transform: scale(1.025); }
   .hero-slide-body { justify-content: center; padding-top: var(--header-h); padding-bottom: 5rem; }
 }
 
-/* slide 1: the three artworks, faint, side by side */
-.hero-triptych {
-  position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr);
-  opacity: 0.12;
-  filter: saturate(0.6);
-}
-/* white wash: strongest behind the words (top on phones, left on desktop), and fading out at the bottom */
-.hero-slide:has(.hero-triptych)::after {
+/* slide 1: one full-bleed image with a dark scrim, white type for contrast */
+.hero-full-art { position: absolute; inset: 0; }
+.hero-full-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.hero-slide[data-on-art]::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 60%),
-    linear-gradient(0deg, #fff 0%, rgba(255,255,255,0) 30%);
+  background: linear-gradient(180deg, rgba(12,16,28,0.78) 0%, rgba(12,16,28,0.55) 40%, rgba(12,16,28,0) 68%);
 }
 @media (min-width: 768px) {
-  .hero-triptych { opacity: 0.16; }
-  .hero-slide:has(.hero-triptych)::after {
+  .hero-full-art img { object-position: 70% 50%; }
+  .hero-slide[data-on-art]::after {
     background:
-      linear-gradient(90deg, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.35) 45%, rgba(255,255,255,0) 70%),
-      linear-gradient(0deg, #fff 0%, rgba(255,255,255,0) 30%);
+      linear-gradient(90deg, rgba(12,16,28,0.8) 0%, rgba(12,16,28,0.55) 38%, rgba(12,16,28,0) 62%),
+      linear-gradient(180deg, rgba(12,16,28,0.35) 0%, rgba(12,16,28,0) 22%);
   }
 }
-.hero-slide:has(.hero-triptych) .hero-slide-body { z-index: 2; }
-.hero-triptych picture { position: relative; overflow: hidden; }
-.hero-triptych img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.hero-slide[data-on-art] .hero-slide-body { z-index: 2; }
+.hero-slide[data-on-art] .t-hero { color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,0.35); }
+.hero-slide[data-on-art] .t-lead { color: rgba(255,255,255,0.92) !important; }
+.hero-slide[data-on-art] .btn-primary { background: #fff; color: var(--ink); }
+.hero-slide[data-on-art] .btn-ghost { background: rgba(255,255,255,0.14) !important; color: #fff; border-color: rgba(255,255,255,0.45); }
+/* header and controls sit on the dark image while slide 1 is showing */
+.hero-slider:has(.hero-slide[data-on-art][data-active]) .hero-tab-text { color: rgba(255,255,255,0.85); }
+.hero-slider:has(.hero-slide[data-on-art][data-active]) .hero-tab-bar { background: rgba(255,255,255,0.3); }
 
 /* slide 2: copy + bento of expo photos */
 .hero-expo {
