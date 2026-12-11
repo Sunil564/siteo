@@ -112,18 +112,18 @@ Midjourney: `--ar 6:1 --style raw` (other tools: widest landscape, and I'll crop
 
 ---
 
-## Flagship projects (cards in "Two flagship projects")
+## Flagship projects (optional: high-resolution versions)
 
-Both fill the top of a project card, edge to edge, at **16:10 landscape** (about 2400 × 1500). They use the same watercolour style as the hero slides, as a full scene rather than an isolated object. Keep the building whole and centred, with soft sky above it, because the card trims a little off the edges on small screens.
+The site now uses the architect's concept renders from the SITEO / Seervi Capital presentation. They are realistic but small (825 px and 1280 px wide) and have signboard text baked in. Use these prompts only if you want sharper versions without text. Attach the deck render as an image reference so the design stays the same.
 
-### 12. `project-bhavan`: SITEO Bhavan (blue)
+### 12. `project-bhavan`: portrait 2:3 (about 1600 × 2400)
 ```
-Hand-painted Indian watercolour architectural illustration with delicate sepia ink linework, bright clear morning light, on white watercolour paper. Wide 16:10 landscape. A proposed modern community building called SITEO Bhavan in a Karnataka city: a welcoming four-storey building in pale sandstone and white, blending contemporary architecture with Rajasthani details: a carved entrance arch, jharokha balconies, jali screens on the stair tower, and a small chhatri on the roof terrace. Seen from a gentle three-quarter angle at street level. Through large windows you can just make out a library with bookshelves on one floor and a gym on another. A wide entrance plaza with a few people: students with backpacks walking in, an elder with a young professional, and a family. Neem trees, bougainvillea and marigold planters line the front, and a few two-wheelers are parked to one side. Soft sky fading to white at the top and edges. Colour palette led by sky blue #3F86C6, with small accents of magenta pink #E0176F, marigold orange #F2901C, royal purple #722E8F and deep teal #00707F on warm sandstone neutrals. Hopeful, proud, realistic proportions, storybook quality. No text, no signboard lettering, no letters, no numbers, no logos, no watermark, no border.
+Photorealistic architectural visualisation, eye-level street view at golden-hour dusk, of a modern six-storey community building in a Karnataka city. Charcoal-grey and warm beige stone facade, a full-height glass curtain-wall stair core with vertical white fins in the centre, recessed balconies with glass railings and potted plants on the right, a wooden pergola and terrace garden on the roof, warm interior lights glowing. Ground floor: a bright health centre with a glass shopfront and a diagnostic centre beside it, broad entrance steps, a low boundary wall with black metal gates, a few parked cars, neat hedges and palm trees. Clear blue sky with soft clouds. Realistic materials and reflections, architectural photography, 24 mm lens, sharp detail. No text, no signboards, no lettering, no logos, no watermark.
 ```
-Midjourney: `--ar 16:10 --style raw`
+Midjourney: `--ar 2:3 --style raw`
 
-### 13. `project-village`: Senior Citizen Village (teal)
+### 13. `project-village`: wide 16:9 (about 2400 × 1350)
 ```
-Hand-painted Indian watercolour architectural illustration with delicate sepia ink linework, soft golden late-afternoon light, on white watercolour paper. Wide 16:10 landscape. A proposed peaceful senior citizen village near the Cauvery river in Karnataka: a cluster of single-storey cottages in pale sandstone and white with sloping terracotta-tiled roofs and small Rajasthani touches (carved door frames, a small chhatri pavilion), set around a green central garden with shaded walking paths, benches and a small lotus pond. A gentle ramp and handrails along the paths. Elderly couples walk slowly together, two grandparents sit on a bench with a visiting grandchild, and a nurse in a light uniform chats with a resident. Coconut palms, a large banyan tree and flowering bougainvillea, with the calm river and green hills softly visible in the background. Soft sky fading to white at the top and edges. Colour palette led by deep teal #00707F, with small accents of magenta pink #E0176F, sky blue #3F86C6, marigold orange #F2901C and royal purple #722E8F on warm sandstone neutrals. Calm, caring, dignified, realistic proportions, storybook quality. No text, no signboard lettering, no letters, no numbers, no logos, no watermark, no border.
+Photorealistic architectural visualisation at blue-hour dusk of the grand entrance of a premium senior citizen wellness village in Karnataka: a wide stone-and-timber gateway with a sloping roof canopy and warm downlights, a security cabin, black metal gates open onto a landscaped driveway with a fountain, leading to a pavilion-style main hall with a pyramidal tiled roof. Lush tropical landscaping, coconut palms, flowering shrubs and garden lights. A calm, welcoming, high-end atmosphere. Realistic materials and lighting, architectural photography, sharp detail. No text, no signboards, no lettering, no logos, no watermark.
 ```
-Midjourney: `--ar 16:10 --style raw`
+Midjourney: `--ar 16:9 --style raw`

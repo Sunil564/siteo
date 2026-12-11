@@ -4,7 +4,8 @@ import { Photo } from "@/components/ui/photo";
 import { Decor } from "@/components/ui/decor";
 import { HeroSlider } from "@/components/home/hero-slider";
 import { Arrow, FiveWords, JoinBand, SectionHead } from "@/components/ui/bits";
-import { AREAS, ARMS, EXPO, GOALS, POSTS, PROJECTS, formatDate } from "@/lib/content";
+import { AREAS, ARMS, EXPO, GOALS, POSTS, formatDate } from "@/lib/content";
+import { FlagshipProjects } from "@/components/home/flagship-projects";
 import { SITE } from "@/lib/site";
 
 export default function Home() {
@@ -14,23 +15,19 @@ export default function Home() {
       <HeroSlider />
 
       {/* ---------- Motto + five words ---------- */}
-      <section className="section bg-soft" aria-labelledby="motto-title">
-        <div className="wrap">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <h2 id="motto-title" className="t-h2" data-reveal>
-                Five words SITEO works by
-              </h2>
-              <p lang="hi" className="hi mt-6 text-[clamp(1.6rem,3vw,2.4rem)] font-semibold leading-tight text-ink" data-reveal>
-                {SITE.mottoHi}
-              </p>
-            </div>
-            <div className="lg:col-span-5">
-              <Decor id="decor-stepwell" className="!relative mb-6 ml-auto hidden aspect-[5/4] w-[min(100%,20rem)] lg:block" />
-              <p className="t-lead" data-reveal>
-                {SITE.mottoEn} Each colour in the SITEO logo stands for one of them.
-              </p>
-            </div>
+      <section className="section relative overflow-hidden bg-soft" aria-labelledby="motto-title">
+        <Decor id="decor-stepwell" strength={0.4} fade="top" className="bottom-[clamp(5rem,9vw,9rem)] right-[-2%] hidden aspect-[5/4] w-[min(52rem,46%)] lg:block" />
+        <div className="wrap relative z-[1]">
+          <div className="max-w-[46rem]">
+            <h2 id="motto-title" className="t-h2" data-reveal>
+              Five words SITEO works by
+            </h2>
+            <p lang="hi" className="hi mt-6 text-[clamp(1.6rem,3vw,2.4rem)] font-semibold leading-tight text-ink" data-reveal>
+              {SITE.mottoHi}
+            </p>
+            <p className="t-lead mt-6" data-reveal>
+              {SITE.mottoEn} Each colour in the SITEO logo stands for one of them.
+            </p>
           </div>
           <div className="mt-12 md:mt-16">
             <FiveWords />
@@ -39,8 +36,9 @@ export default function Home() {
       </section>
 
       {/* ---------- What SITEO does ---------- */}
-      <section className="section" aria-labelledby="areas-title">
-        <div className="wrap">
+      <section className="section relative overflow-hidden" aria-labelledby="areas-title">
+        <Decor id="decor-banyan" strength={0.2} fade="radial" className="-bottom-[10%] -left-[10%] aspect-square w-[min(56rem,90%)] lg:w-[min(56rem,48%)]" />
+        <div className="wrap relative z-[1]">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <div className="lg:sticky lg:top-[calc(var(--header-h)+40px)]">
@@ -51,7 +49,6 @@ export default function Home() {
                 <Link href="/what-we-do" className="btn btn-ghost mt-8" data-reveal>
                   See all ten pillars <Arrow />
                 </Link>
-                <Decor id="decor-banyan" className="!relative mt-12 hidden aspect-square w-[min(100%,17rem)] lg:block" />
               </div>
             </div>
             <ul className="grid gap-5 lg:col-span-8">
@@ -78,9 +75,9 @@ export default function Home() {
       </section>
 
       {/* ---------- Expo 2026 ---------- */}
-      <section className="section relative overflow-hidden bg-soft" aria-labelledby="expo-title">
-        <Decor id="decor-toran" className="!relative mx-auto -mt-[clamp(5rem,8vw,10rem)] mb-[clamp(2rem,4vw,4rem)] aspect-[6/1] w-[min(100%,64rem)]" />
-        <div className="wrap relative">
+      <section className="section relative overflow-hidden bg-soft !pt-[clamp(8rem,13vw,15rem)]" aria-labelledby="expo-title">
+        <Decor id="decor-toran" tile strength={1} className="inset-x-0 top-0 h-[clamp(4.5rem,7vw,8rem)]" />
+        <div className="wrap relative z-[1]">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <SectionHead
               className="lg:col-span-7"
@@ -141,36 +138,21 @@ export default function Home() {
       {/* ---------- Flagship projects ---------- */}
       <section className="section bg-soft" aria-labelledby="projects-title">
         <div className="wrap relative">
-          <Decor id="decor-jharokha" className="right-[clamp(20px,4vw,6rem)] top-0 hidden aspect-[3/4] w-[clamp(5rem,7vw,8rem)] md:block" />
           <SectionHead
             tone="blue"
             title={<span id="projects-title">Two flagship projects</span>}
             lead="The first two buildings SITEO plans to put up for the community."
           />
-          <ul className="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-2">
-            {PROJECTS.map((p) => (
-              <li key={p.name} data-reveal className="overflow-hidden rounded-[var(--radius)] bg-white">
-                <Photo id={p.photo} className="aspect-[16/10] !rounded-none" />
-                <div className="p-7 md:p-9">
-                  <h3 className="t-h3">{p.name}</h3>
-                  <p className="mt-3 text-ink-2">{p.text}</p>
-                  <ul className="mt-6 flex flex-wrap gap-2">
-                    {p.items.map((it) => (
-                      <li key={it} className="rounded-lg bg-surface px-3 py-1.5 text-[0.95rem] font-medium text-ink-2">
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-12 lg:mt-16">
+            <FlagshipProjects />
+          </div>
         </div>
       </section>
 
       {/* ---------- Goals 2031 ---------- */}
-      <section className="section relative overflow-hidden !pb-0" aria-labelledby="goals-title">
-        <div className="wrap relative">
+      <section className="section relative overflow-hidden !pb-[clamp(9rem,16vw,18rem)]" aria-labelledby="goals-title">
+        <Decor id="decor-horizon" strength={0.55} fade="top" className="inset-x-0 bottom-0 aspect-[5/1] w-full" />
+        <div className="wrap relative z-[1]">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <SectionHead
               className="lg:col-span-7"
@@ -191,7 +173,6 @@ export default function Home() {
             ))}
           </ul>
         </div>
-        <Decor id="decor-horizon" className="!relative mx-auto mt-[clamp(3rem,6vw,6rem)] aspect-[5/1] w-[min(100%,100rem)]" />
       </section>
 
       {/* ---------- News ---------- */}

@@ -85,20 +85,49 @@ export const VALUES: { en: string; hi: string; text: string; tone: Tone }[] = [
   { en: "Elevate", hi: "उन्नति", text: "Businesses grow together, so the whole community rises with them.", tone: "teal" },
 ];
 
-export const PROJECTS: { name: string; photo: "project-bhavan" | "project-village"; text: string; items: string[] }[] = [
-  {
-    name: "SITEO Bhavan",
-    photo: "project-bhavan",
-    text: "A home for the organisation and a place for students to stay while they study.",
-    items: ["Head office", "Boys' and girls' hostel", "Diagnostic and health centre", "Education and industry consultancy", "Multipurpose hall, gym and library"],
-  },
-  {
-    name: "Senior Citizen Village",
-    photo: "project-village",
-    text: "A wellness community near the Cauvery in Karnataka, where elders can live well among their own.",
-    items: ["Homes designed for older people", "Daily care and health support", "Gardens and shared spaces", "Close to family, not apart from it"],
-  },
-];
+export const BHAVAN = {
+  name: "SITEO Bhavan",
+  eyebrow: "First flagship project",
+  text: "SITEO's first community welfare project in India: one building for the organisation, students, health care and shared spaces, to be built in the coming years.",
+  floors: [
+    { floor: "5th floor", use: "Multipurpose hall, gym, cafeteria and library" },
+    { floor: "3rd and 4th floors", use: "Girls' hostel, 25 rooms a floor, for 50 students" },
+    { floor: "2nd floor", use: "SITEO head office" },
+    { floor: "1st floor", use: "Diagnostic centre" },
+    { floor: "Ground floor", use: "Health centre" },
+  ],
+  also: "Also planned: education and industry consultancy.",
+};
+
+export const VILLAGE = {
+  name: "SITEO Senior Citizen Village",
+  eyebrow: "Second flagship project",
+  tagline: "A healthy, spiritual, happy life",
+  text: "A 10-acre wellness community on the banks of the Cauvery in Karnataka, where Seervi elders can live with care, company and dignity.",
+  stats: [
+    { value: "10", label: "acres" },
+    { value: "50", label: "rooms" },
+    { value: "10-bed", label: "hospital and lab" },
+  ],
+  features: [
+    "Riverside location near the Cauvery",
+    "Senior-friendly design: no steps, wheelchair accessible",
+    "24×7 security and medical support",
+    "Healthy organic food from its own farm",
+    "Solar power and rainwater harvesting",
+    "A spiritual, peaceful and active community life",
+  ],
+  places: [
+    { photo: "village-residential", name: "Residential blocks" },
+    { photo: "village-yoga", name: "Yoga and bhajan hall" },
+    { photo: "village-hospital", name: "Hospital and diagnostic centre" },
+    { photo: "village-dining", name: "Canteen and dining" },
+    { photo: "village-gaushala", name: "Gaushala" },
+    { photo: "village-farm", name: "Organic farm" },
+    { photo: "village-orchard", name: "Fruit orchard" },
+    { photo: "village-walk", name: "Walking track and garden" },
+  ] as const,
+};
 
 export const LONG_TERM = [
   "Seervi International Business Chamber",

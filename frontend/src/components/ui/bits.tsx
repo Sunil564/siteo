@@ -87,8 +87,9 @@ export function FiveWords({ size = "lg" }: { size?: "lg" | "sm" }) {
 /** Closing band: the four ways to take part, each opening WhatsApp with a message. */
 export function JoinBand() {
   return (
-    <section className="section" aria-labelledby="join-title">
-      <div className="wrap">
+    <section className="section relative overflow-hidden" aria-labelledby="join-title">
+      <Decor id="decor-diya" strength={0.2} fade="radial" className="-bottom-[14%] -left-[8%] aspect-square w-[min(44rem,80%)] lg:w-[min(44rem,40%)]" />
+      <div className="wrap relative z-[1]">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <h2 id="join-title" className="t-h2" data-reveal>
@@ -102,7 +103,6 @@ export function JoinBand() {
                 Contact the team <Arrow />
               </Link>
             </div>
-            <Decor id="decor-diya" className="!relative mt-12 hidden aspect-square w-[clamp(6rem,9vw,10rem)] lg:block" />
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
             {WAYS_TO_JOIN.map((w) => (

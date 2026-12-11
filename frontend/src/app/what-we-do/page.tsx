@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import clsx from "clsx";
 import { Photo } from "@/components/ui/photo";
 import { JoinBand, PageHero, SectionHead } from "@/components/ui/bits";
-import { ARMS, LONG_TERM, PILLARS, PROJECTS } from "@/lib/content";
+import { ARMS, LONG_TERM, PILLARS } from "@/lib/content";
+import { FlagshipProjects } from "@/components/home/flagship-projects";
 
 export const metadata: Metadata = {
   title: "What we do",
@@ -84,24 +85,8 @@ export default function WhatWeDoPage() {
       <section className="section bg-soft" aria-labelledby="projects-title">
         <div className="wrap">
           <SectionHead tone="blue" title={<span id="projects-title">Flagship projects</span>} />
-          <div className="mt-12 grid gap-16 lg:mt-16">
-            {PROJECTS.map((p, i) => (
-              <article key={p.name} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-                <Photo id={p.photo} className={clsx("aspect-[16/10] lg:col-span-7", i % 2 === 1 && "lg:order-2")} />
-                <div className="lg:col-span-5" data-reveal>
-                  <h3 className="t-h2 !text-[clamp(1.8rem,3vw,2.6rem)]">{p.name}</h3>
-                  <p className="t-lead mt-4">{p.text}</p>
-                  <ul className="mt-6 grid gap-2.5">
-                    {p.items.map((it) => (
-                      <li key={it} className="flex items-center gap-3 font-medium">
-                        <span className="tone-dot tone-blue !h-2 !w-2" />
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
+          <div className="mt-12 lg:mt-16">
+            <FlagshipProjects />
           </div>
         </div>
       </section>

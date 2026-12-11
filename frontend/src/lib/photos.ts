@@ -46,9 +46,17 @@ export const PHOTOS = {
   // Get involved
   "join-volunteers": { alt: "The expo volunteer and organising team together", source: "expo", src: "/photos/join-volunteers.jpg", tone: "purple" },
 
-  // Flagship projects (concept visuals, to generate: see IMAGE_PROMPTS.md)
-  "project-bhavan": { alt: "Concept view of SITEO Bhavan, the head office and hostel building", source: "generate", src: "/photos/project-bhavan.jpg", tone: "blue" },
-  "project-village": { alt: "Concept view of the SITEO Senior Citizen Village near the Cauvery", source: "generate", src: "/photos/project-village.jpg", tone: "teal" },
+  // Flagship projects: architect's concept renders from the SITEO presentation
+  "project-bhavan": { alt: "Concept render of SITEO Bhavan, a six-storey building with a health centre and diagnostic centre on the ground floor", source: "generate", src: "/photos/project-bhavan.jpg", tone: "blue" },
+  "project-village": { alt: "Concept render of the SITEO Senior Citizen Village entrance gate, with the main hall beyond", source: "generate", src: "/photos/project-village.jpg", tone: "teal" },
+  "village-residential": { alt: "Concept render of the two-storey residential blocks", source: "generate", src: "/photos/village-residential.jpg", tone: "teal" },
+  "village-yoga": { alt: "Concept render of the yoga and bhajan hall", source: "generate", src: "/photos/village-yoga.jpg", tone: "teal" },
+  "village-hospital": { alt: "Concept render of the hospital and diagnostic centre", source: "generate", src: "/photos/village-hospital.jpg", tone: "teal" },
+  "village-dining": { alt: "Concept render of the canteen and dining hall", source: "generate", src: "/photos/village-dining.jpg", tone: "teal" },
+  "village-gaushala": { alt: "Concept render of the gaushala", source: "generate", src: "/photos/village-gaushala.jpg", tone: "teal" },
+  "village-farm": { alt: "Concept render of the organic farm", source: "generate", src: "/photos/village-farm.jpg", tone: "teal" },
+  "village-orchard": { alt: "Concept render of the fruit orchard", source: "generate", src: "/photos/village-orchard.jpg", tone: "teal" },
+  "village-walk": { alt: "Concept render of the walking track and garden", source: "generate", src: "/photos/village-walk.jpg", tone: "teal" },
 } satisfies Record<string, PhotoSlotDef>;
 
 export type PhotoId = keyof typeof PHOTOS;

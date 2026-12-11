@@ -81,8 +81,9 @@ export default function AboutPage() {
       </section>
 
       {/* Story */}
-      <section className="section relative overflow-hidden bg-soft !pb-0" aria-labelledby="story-title">
-        <div className="wrap relative">
+      <section className="section relative overflow-hidden bg-soft !pb-[clamp(8rem,14vw,16rem)]" aria-labelledby="story-title">
+        <Decor id="decor-caravan" strength={0.5} fade="top" className="inset-x-0 bottom-0 aspect-[5/1] w-full" />
+        <div className="wrap relative z-[1]">
           <SectionHead
             title={<span id="story-title">From one expo to an organisation</span>}
             lead="SITEO did not start on paper. It started in a hall full of people who wanted the work to continue after the expo ended."
@@ -98,7 +99,6 @@ export default function AboutPage() {
             ))}
           </ol>
         </div>
-        <Decor id="decor-caravan" className="!relative mx-auto mt-[clamp(3rem,6vw,6rem)] aspect-[5/1] w-[min(100%,100rem)]" />
       </section>
 
       {/* Community */}
