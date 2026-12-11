@@ -15,7 +15,7 @@ const SLIDES = [
 
 // Slide 1 artwork: one full-bleed image (prompt in ART_PROMPTS.md, "hero-siteo").
 // Set READY to true once /public/art/hero-siteo-desktop.jpg and -mobile.jpg exist.
-const SITEO_ART = { desktop: "/art/hero-siteo-desktop.jpg", mobile: "/art/hero-siteo-mobile.jpg", ready: false };
+const SITEO_ART = { desktop: "/art/hero-siteo-desktop.jpg", mobile: "/art/hero-siteo-mobile.jpg", ready: true };
 
 /**
  * Full-screen hero, two slides that crossfade:
