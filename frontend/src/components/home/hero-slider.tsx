@@ -2,25 +2,35 @@
 
 import Link from "next/link";
 import clsx from "clsx";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { HERO_SLIDES } from "@/lib/art";
+import { useCallback, useEffect, useState } from "react";
 import { Arrow } from "@/components/ui/bits";
+import { Photo } from "@/components/ui/photo";
 
-const INTERVAL = 7000;
+const INTERVAL = 8000;
+
+const SLIDES = [
+  { id: "siteo", label: "SITEO", tone: "pink" },
+  { id: "expo", label: "Expo 2026", tone: "orange" },
+] as const;
+
+// Faint background for slide 1: the three artworks side by side.
+const TRIPTYCH = [
+  { d: "/art/hero-education-desktop.jpg", m: "/art/hero-education-mobile.jpg" },
+  { d: "/art/hero-trade-desktop.jpg", m: "/art/hero-trade-mobile.jpg" },
+  { d: "/art/hero-community-desktop.jpg", m: "/art/hero-community-mobile.jpg" },
+];
 
 /**
- * Full-screen hero: three edge-to-edge slides that crossfade. Desktop art is
- * 16:9 with text on the left; phone art is 9:16 with text on top.
- * Auto-advances every 7 s, pauses on hover, focus or a hidden tab, and never
- * auto-advances under reduced motion.
+ * Full-screen hero, two slides that crossfade:
+ * 1. What SITEO is (just launched, mostly being planned), over a faint triptych.
+ * 2. Seervi Business Expo 2026, with a bento grid of real photos.
+ * Auto-advances, pauses on hover, focus or a hidden tab; never under reduced motion.
  */
 export function HeroSlider() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
-  const count = HERO_SLIDES.length;
-  const timer = useRef<number | null>(null);
-
+  const count = SLIDES.length;
   const go = useCallback((i: number) => setActive(((i % count) + count) % count), [count]);
 
   useEffect(() => {
@@ -32,11 +42,20 @@ export function HeroSlider() {
 
   useEffect(() => {
     if (paused || still) return;
-    timer.current = window.setTimeout(() => go(active + 1), INTERVAL);
-    return () => {
-      if (timer.current) window.clearTimeout(timer.current);
-    };
+    const t = window.setTimeout(() => go(active + 1), INTERVAL);
+    return () => window.clearTimeout(t);
   }, [active, paused, still, go]);
+
+  const slideProps = (i: number) => ({
+    className: clsx("hero-slide", `tone-${SLIDES[i].tone}`),
+    "data-active": i === active ? "" : undefined,
+    "aria-hidden": i !== active,
+    inert: i !== active,
+    role: "group",
+    "aria-roledescription": "slide",
+    "aria-label": `${i + 1} of ${count}: ${SLIDES[i].label}`,
+  });
+  const hi = (i: number) => (i === 0 ? { "data-hero-item": "" } : {});
 
   return (
     <section
@@ -53,65 +72,80 @@ export function HeroSlider() {
       }}
       data-paused={paused || still ? "" : undefined}
     >
-      {HERO_SLIDES.map((s, i) => {
-        const on = i === active;
-        const Title = i === 0 ? "h1" : "h2";
-        return (
-          <div
-            key={s.id}
-            className={clsx("hero-slide", `tone-${s.tone}`)}
-            data-active={on ? "" : undefined}
-            aria-hidden={!on}
-            inert={!on}
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`${i + 1} of ${count}: ${s.label}`}
-          >
-            <div className="hero-slide-art">
-              {s.ready ? (
-                <picture>
-                  <source media="(min-width: 768px)" srcSet={s.desktop} />
-                  <img src={s.mobile} alt={s.alt} fetchPriority={i === 0 ? "high" : "auto"} loading={i === 0 ? "eager" : "lazy"} />
-                </picture>
-              ) : (
-                <span className="ph" role="img" aria-label={s.alt}>
-                  <span className="ph-tag !bottom-auto !left-auto !right-4 !top-[calc(var(--header-h)+0.5rem)]">
-                    <span className="tone-dot" />
-                    Art: {s.id} (desktop 16:9, phone 9:16)
-                  </span>
-                </span>
-              )}
-            </div>
-            <div className="hero-slide-shade" aria-hidden />
-
-            <div className="wrap hero-slide-body">
-              <div className="hero-slide-copy">
-                <p className="hero-slide-label" {...(i === 0 ? { "data-hero-item": "" } : {})}>
-                  <span className="tone-dot" />
-                  {s.label}
-                </p>
-                <Title className="t-hero mt-4" {...(i === 0 ? { "data-hero-item": "" } : {})}>
-                  {s.title}
-                </Title>
-                <p className="t-lead mt-5 max-w-[34rem] !text-ink" {...(i === 0 ? { "data-hero-item": "" } : {})}>
-                  <span className="sm:hidden">{s.leadShort}</span>
-                  <span className="hidden sm:inline">{s.lead}</span>
-                </p>
-                <div className="mt-7 flex flex-wrap gap-3" {...(i === 0 ? { "data-hero-item": "" } : {})}>
-                  <Link href={s.cta.href} className="btn btn-primary">
-                    {s.cta.label} <Arrow />
-                  </Link>
-                </div>
-              </div>
+      {/* ---- 1. SITEO: simple and direct ---- */}
+      <div {...slideProps(0)}>
+        <div className="hero-triptych" aria-hidden>
+          {TRIPTYCH.map((t) => (
+            <picture key={t.d}>
+              <source media="(min-width: 768px)" srcSet={t.d} />
+              <img src={t.m} alt="" fetchPriority="high" />
+            </picture>
+          ))}
+        </div>
+        <div className="wrap hero-slide-body">
+          <div className="hero-slide-copy">
+            <p className="hero-slide-label" {...hi(0)}>
+              <span className="tone-dot" />
+              Launched June 2026
+            </p>
+            <h1 className="t-hero mt-4" {...hi(0)}>
+              Education, trade and community for Seervi families everywhere
+            </h1>
+            <p className="t-lead mt-5 max-w-[38rem] !text-ink" {...hi(0)}>
+              <span className="sm:hidden">SITEO is new. Its first programmes are being planned now.</span>
+              <span className="hidden sm:inline">
+                SITEO is the Seervi community&apos;s new organisation, launched at Seervi Business Expo 2026. Its first programmes are being
+                planned now: scholarships and skills for students, a business network, and care for elders.
+              </span>
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3" {...hi(0)}>
+              <Link href="/contact" className="btn btn-primary">
+                Join SITEO <Arrow />
+              </Link>
+              <Link href="/what-we-do" className="btn btn-ghost !bg-white/85">
+                See what&apos;s planned
+              </Link>
             </div>
           </div>
-        );
-      })}
+        </div>
+      </div>
 
-      {/* Controls: labelled progress tabs + arrows */}
+      {/* ---- 2. Expo 2026: copy + bento of real photos ---- */}
+      <div {...slideProps(1)}>
+        <div className="wrap hero-expo">
+          <div className="hero-slide-copy hero-expo-copy">
+            <p className="hero-slide-label">
+              <span className="tone-dot" />
+              Seervi Business Expo 2026
+            </p>
+            <h2 className="t-hero mt-4 !text-[clamp(2.2rem,4vw,5.25rem)]">Two days. 11,000+ visitors. 70+ exhibitors.</h2>
+            <p className="t-lead mt-5 max-w-[34rem] !text-ink">
+              <span className="sm:hidden">27 and 28 June 2026 in Tumkur, where SITEO began.</span>
+              <span className="hidden sm:inline">
+                27 and 28 June 2026 at Varin International Residential School, Tumkur. The expo brought the community together, and it is where
+                SITEO began.
+              </span>
+            </p>
+            <div className="mt-7">
+              <Link href="/expo-2026" className="btn btn-primary">
+                See the expo highlights <Arrow />
+              </Link>
+            </div>
+          </div>
+          <div className="hero-bento" aria-label="Photos from the expo">
+            <Photo id="expo-stage" className="hb-a" sizes="(min-width: 1024px) 35vw, 100vw" />
+            <Photo id="hero-expo-crowd" className="hb-b" sizes="(min-width: 1024px) 15vw, 50vw" />
+            <Photo id="expo-drone" className="hb-c" sizes="(min-width: 1024px) 18vw, 50vw" />
+            <Photo id="expo-stalls" className="hb-d" sizes="(min-width: 1024px) 18vw, 50vw" />
+            <Photo id="hero-business" className="hb-e" sizes="(min-width: 1024px) 15vw, 50vw" />
+          </div>
+        </div>
+      </div>
+
+      {/* Controls */}
       <div className="wrap hero-controls" data-hero-item>
         <div className="flex flex-1 gap-2 sm:gap-3">
-          {HERO_SLIDES.map((s, i) => (
+          {SLIDES.map((s, i) => (
             <button
               key={s.id}
               type="button"

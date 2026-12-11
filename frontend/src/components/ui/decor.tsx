@@ -49,12 +49,12 @@ export function Decor({
   };
   if (tile) {
     return (
-      <div
-        aria-hidden
-        className={clsx("decor pointer-events-none select-none", className)}
-        data-decor={d.motion}
-        style={{ opacity: strength, backgroundImage: `url(${d.src})`, backgroundRepeat: "repeat-x", backgroundSize: "auto 100%", backgroundPosition: "center top" }}
-      />
+      <div aria-hidden className={clsx("decor pointer-events-none select-none", className)} data-decor={d.motion}>
+        <div
+          className="h-full w-full"
+          style={{ opacity: strength, backgroundImage: `url(${d.src})`, backgroundRepeat: "repeat-x", backgroundSize: "auto 100%", backgroundPosition: "center top" }}
+        />
+      </div>
     );
   }
   return (

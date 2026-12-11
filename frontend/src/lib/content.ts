@@ -13,24 +13,27 @@ export const FIVE_WORDS: { letter: string; hi: string; en: string; tone: Tone }[
   { letter: "O", hi: "समृद्धि", en: "Prosperity", tone: "teal" },
 ];
 
-export const AREAS: { title: string; tone: Tone; text: string; items: string[] }[] = [
+export const AREAS: { title: string; tone: Tone; text: string; items: string[]; status: string }[] = [
   {
     title: "Trade and commerce",
     tone: "orange",
     text: "Helping Seervi businesses find buyers, suppliers and partners, inside the community and beyond it.",
     items: ["Seervi Business Expo, every year", "Trade promotion", "Startup incubation", "Business directory"],
+    status: "Started with Seervi Business Expo 2026. Trade promotion, incubation and the business directory are being planned next.",
   },
   {
     title: "Education and skills",
     tone: "blue",
     text: "Support for students and young people, from school fees to the first job.",
     items: ["Scholarships and education support", "Skill development", "Career guidance", "Mentoring by members"],
+    status: "Being planned. Scholarships, skill courses and mentoring are the first programmes in preparation.",
   },
   {
     title: "Community and care",
     tone: "teal",
     text: "Looking after the people who built the community, and the families who carry it on.",
     items: ["Senior Citizen Village", "Health and social care", "CSR projects", "Community development"],
+    status: "In early planning, including the Senior Citizen Village on the Cauvery and health support for families.",
   },
 ];
 
@@ -43,17 +46,17 @@ export const ARMS: { name: string; tone: Tone; text: string }[] = [
   {
     name: "Trade & Expo",
     tone: "orange",
-    text: "Runs the annual Seervi Business Expo and year-round trade promotion between Seervi businesses.",
+    text: "Organises Seervi Business Expo, first held in 2026, and plans year-round trade promotion between Seervi businesses.",
   },
   {
     name: "Education & Skill",
     tone: "blue",
-    text: "Scholarships, skill courses and career support for Seervi students and young professionals.",
+    text: "Will run scholarships, skill courses and career support for Seervi students and young professionals.",
   },
   {
     name: "Welfare & CSR",
     tone: "teal",
-    text: "Care for senior citizens, health support and social service projects with partners.",
+    text: "Will take on care for senior citizens, health support and social service projects with partners.",
   },
 ];
 

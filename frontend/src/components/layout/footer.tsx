@@ -6,7 +6,6 @@ import { CONTACT, NAV, SITE, whatsappLink } from "@/lib/site";
 export function Footer() {
   return (
     <footer className="bg-white">
-      <Decor id="decor-skyline" strength={0.9} fade="top" className="!relative block aspect-[5/1] max-h-[20rem] w-full" fit="cover" position="center bottom" />
       <div className="wrap grid gap-12 border-t border-line py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-5">
           <SiteoLogo className="w-[150px]" />
@@ -66,6 +65,9 @@ export function Footer() {
           </p>
         </div>
       </div>
+
+      {/* Town skyline closes every page, at 75% */}
+      <Decor id="decor-skyline" strength={0.75} className="!relative block h-[clamp(6rem,20vw,24rem)] w-full" fit="cover" position="center bottom" />
     </footer>
   );
 }

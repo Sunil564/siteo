@@ -4,7 +4,8 @@ import { Photo } from "@/components/ui/photo";
 import { Decor } from "@/components/ui/decor";
 import { HeroSlider } from "@/components/home/hero-slider";
 import { Arrow, FiveWords, JoinBand, SectionHead } from "@/components/ui/bits";
-import { AREAS, ARMS, EXPO, GOALS, POSTS, formatDate } from "@/lib/content";
+import { ARMS, EXPO, GOALS, POSTS, formatDate } from "@/lib/content";
+import { AreasAccordion } from "@/components/home/areas-accordion";
 import { FlagshipProjects } from "@/components/home/flagship-projects";
 import { SITE } from "@/lib/site";
 
@@ -44,39 +45,21 @@ export default function Home() {
               <div className="lg:sticky lg:top-[calc(var(--header-h)+40px)]">
                 <SectionHead
                   title={<span id="areas-title">What SITEO does</span>}
-                  lead="Three areas of work, run by members of the community for the community."
+                  lead="Three areas of work, run by members of the community for the community. SITEO started in 2026, so most of it is still being planned. Open each one to see where it stands."
                 />
                 <Link href="/what-we-do" className="btn btn-ghost mt-8" data-reveal>
                   See all ten pillars <Arrow />
                 </Link>
               </div>
             </div>
-            <ul className="grid gap-5 lg:col-span-8">
-              {AREAS.map((a) => (
-                <li key={a.title} data-reveal className={clsx("card grid gap-6 p-7 md:grid-cols-[1fr_1fr] md:p-9", `tone-${a.tone}`)}>
-                  <div>
-                    <span className="block h-2 w-12 bg-[var(--tone)]" />
-                    <h3 className="t-h3 mt-6">{a.title}</h3>
-                    <p className="mt-3 text-ink-2">{a.text}</p>
-                  </div>
-                  <ul className="grid content-start gap-2.5 border-line md:border-l md:pl-8">
-                    {a.items.map((it) => (
-                      <li key={it} className="flex items-center gap-3 font-medium">
-                        <span className="tone-dot !h-2 !w-2" />
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
+            <AreasAccordion />
           </div>
         </div>
       </section>
 
       {/* ---------- Expo 2026 ---------- */}
       <section className="section relative overflow-hidden bg-soft !pt-[clamp(8rem,13vw,15rem)]" aria-labelledby="expo-title">
-        <Decor id="decor-toran" tile strength={1} className="inset-x-0 top-0 h-[clamp(4.5rem,7vw,8rem)]" />
+        <Decor id="decor-toran" tile strength={0.5} className="inset-x-0 top-0 h-[clamp(4.5rem,7vw,8rem)]" />
         <div className="wrap relative z-[1]">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <SectionHead
