@@ -285,11 +285,13 @@ a:hover .frame img, .frame:hover img { transform: scale(1.025); }
   background: rgba(255,255,255,0.9);
   font-size: 0.85rem; font-weight: 600; color: var(--tone-ink);
 }
-.hero-slide .t-hero { font-size: clamp(2.4rem, 4.6vw, 6.5rem); max-width: 17ch; }
+.hero-slide .t-hero { font-size: clamp(2.4rem, 4.3vw, 6.25rem); max-width: 17ch; }
 @media (min-width: 768px) {
   .hero-slide-art img { object-position: 70% 50%; }
   .hero-slide-shade {
-    background: linear-gradient(90deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.8) 32%, rgba(255,255,255,0) 58%);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.85) 0, rgba(255,255,255,0) calc(var(--header-h) + 3rem)),
+      linear-gradient(90deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.8) 32%, rgba(255,255,255,0) 58%);
   }
   .hero-slide-body { justify-content: center; padding-top: var(--header-h); padding-bottom: 5rem; }
 }
@@ -297,6 +299,9 @@ a:hover .frame img, .frame:hover img { transform: scale(1.025); }
 .hero-controls {
   position: absolute; left: 0; right: 0; bottom: clamp(1rem, 3vh, 2rem); z-index: 2;
   display: flex; align-items: center; gap: 1rem;
+}
+@media (max-width: 767px) {
+  .hero-controls > :first-child { padding: 0 0.85rem; border-radius: 999px; background: rgba(255,255,255,0.9); }
 }
 .hero-tab { flex: 1; max-width: 12rem; min-height: 44px; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; text-align: left; cursor: pointer; }
 .hero-tab-bar { position: relative; height: 3px; border-radius: 3px; background: rgba(23,32,51,0.15); overflow: hidden; }
@@ -320,8 +325,9 @@ a:hover .frame img, .frame:hover img { transform: scale(1.025); }
 }
 
 /* ---------- Decorative illustrations ---------- */
-.decor { position: absolute; z-index: 0; }
-.decor img { mix-blend-mode: multiply; }
+/* multiply on the element itself (not the img), so the white ground still
+   drops out while GSAP holds a transform on it */
+.decor { position: absolute; z-index: 0; mix-blend-mode: multiply; }
 .decor-ph {
   display: flex;
   align-items: flex-end;

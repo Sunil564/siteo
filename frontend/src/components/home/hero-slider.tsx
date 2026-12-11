@@ -94,7 +94,8 @@ export function HeroSlider() {
                   {s.title}
                 </Title>
                 <p className="t-lead mt-5 max-w-[34rem] !text-ink" {...(i === 0 ? { "data-hero-item": "" } : {})}>
-                  {s.lead}
+                  <span className="sm:hidden">{s.leadShort}</span>
+                  <span className="hidden sm:inline">{s.lead}</span>
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3" {...(i === 0 ? { "data-hero-item": "" } : {})}>
                   <Link href={s.cta.href} className="btn btn-primary">

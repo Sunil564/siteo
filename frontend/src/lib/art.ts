@@ -10,6 +10,7 @@ export type HeroSlide = {
   label: string;
   title: string;
   lead: string;
+  leadShort: string; // phones
   cta: { label: string; href: string };
   alt: string;
   desktop: string; // 16:9 landscape, subject on the right, quiet left side for text
@@ -25,11 +26,12 @@ export const HERO_SLIDES: HeroSlide[] = [
     label: "Education",
     title: "Education, trade and community for Seervi families everywhere",
     lead: "SITEO helps Seervi students study further, businesses grow and elders live well. It began at Seervi Business Expo 2026, where 11,000+ people came in two days.",
+    leadShort: "Started at Seervi Business Expo 2026, where 11,000+ people came in two days.",
     cta: { label: "Join SITEO", href: "/contact" },
     alt: "Illustration of Seervi students studying together beneath a carved sandstone arch",
     desktop: "/art/hero-education-desktop.jpg",
     mobile: "/art/hero-education-mobile.jpg",
-    ready: false,
+    ready: true,
   },
   {
     id: "hero-trade",
@@ -37,11 +39,12 @@ export const HERO_SLIDES: HeroSlide[] = [
     label: "Trade",
     title: "A business network from our home towns to the world",
     lead: "70+ exhibitors and 11,000+ visitors met at Seervi Business Expo 2026 in Tumkur. SITEO keeps that network working all year.",
+    leadShort: "70+ exhibitors and 11,000+ visitors met at Expo 2026 in Tumkur.",
     cta: { label: "See Expo 2026", href: "/expo-2026" },
     alt: "Illustration of a lively Seervi market street that opens onto a modern city skyline",
     desktop: "/art/hero-trade-desktop.jpg",
     mobile: "/art/hero-trade-mobile.jpg",
-    ready: false,
+    ready: true,
   },
   {
     id: "hero-community",
@@ -49,11 +52,12 @@ export const HERO_SLIDES: HeroSlide[] = [
     label: "Community",
     title: "Care for every elder, a hand for every family",
     lead: "A senior citizen village, health support and help for families who need it, run by the community for the community.",
+    leadShort: "Elder care, health support and help for every family.",
     cta: { label: "See what we do", href: "/what-we-do" },
     alt: "Illustration of three generations of a Seervi family together in a haveli courtyard",
     desktop: "/art/hero-community-desktop.jpg",
     mobile: "/art/hero-community-mobile.jpg",
-    ready: false,
+    ready: true,
   },
 ];
 
@@ -76,12 +80,12 @@ export type DecorDef = {
 };
 
 export const DECOR: Record<DecorId, DecorDef> = {
-  "decor-stepwell": { src: "/art/decor-stepwell.png", alt: "", ready: false, motion: "rise" },
-  "decor-banyan": { src: "/art/decor-banyan.png", alt: "", ready: false, motion: "rise" },
-  "decor-toran": { src: "/art/decor-toran.png", alt: "", ready: false, motion: "drop" },
-  "decor-jharokha": { src: "/art/decor-jharokha.png", alt: "", ready: false, motion: "rise" },
-  "decor-horizon": { src: "/art/decor-horizon.png", alt: "", ready: false, motion: "draw" },
-  "decor-diya": { src: "/art/decor-diya.png", alt: "", ready: false, motion: "rise" },
-  "decor-caravan": { src: "/art/decor-caravan.png", alt: "", ready: false, motion: "draw" },
-  "decor-skyline": { src: "/art/decor-skyline.png", alt: "", ready: false, motion: "draw" },
+  "decor-stepwell": { src: "/art/decor-stepwell.jpg", alt: "", ready: true, motion: "rise" },
+  "decor-banyan": { src: "/art/decor-banyan.jpg", alt: "", ready: true, motion: "rise" },
+  "decor-toran": { src: "/art/decor-toran.jpg", alt: "", ready: true, motion: "drop" },
+  "decor-jharokha": { src: "/art/decor-jharokha.jpg", alt: "", ready: true, motion: "rise" },
+  "decor-horizon": { src: "/art/decor-horizon.jpg", alt: "", ready: true, motion: "draw" },
+  "decor-diya": { src: "/art/decor-diya.jpg", alt: "", ready: true, motion: "rise" },
+  "decor-caravan": { src: "/art/decor-caravan.jpg", alt: "", ready: true, motion: "draw" },
+  "decor-skyline": { src: "/art/decor-skyline.jpg", alt: "", ready: true, motion: "draw" },
 };

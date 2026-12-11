@@ -141,7 +141,7 @@ export default function Home() {
       {/* ---------- Flagship projects ---------- */}
       <section className="section bg-soft" aria-labelledby="projects-title">
         <div className="wrap relative">
-          <Decor id="decor-jharokha" className="right-[clamp(20px,4vw,6rem)] top-0 hidden aspect-[3/4] w-[clamp(7rem,11vw,12rem)] md:block" />
+          <Decor id="decor-jharokha" className="right-[clamp(20px,4vw,6rem)] top-0 hidden aspect-[3/4] w-[clamp(5rem,7vw,8rem)] md:block" />
           <SectionHead
             tone="blue"
             title={<span id="projects-title">Two flagship projects</span>}

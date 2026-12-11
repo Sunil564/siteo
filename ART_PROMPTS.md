@@ -112,5 +112,18 @@ Midjourney: `--ar 6:1 --style raw` (other tools: widest landscape, and I'll crop
 
 ---
 
-### Still needed from before (in IMAGE_PROMPTS.md)
-`project-bhavan` and `project-village`, the two building concepts in "Two flagship projects".
+## Flagship projects (cards in "Two flagship projects")
+
+Both fill the top of a project card, edge to edge, at **16:10 landscape** (about 2400 × 1500). They use the same watercolour style as the hero slides, as a full scene rather than an isolated object. Keep the building whole and centred, with soft sky above it, because the card trims a little off the edges on small screens.
+
+### 12. `project-bhavan`: SITEO Bhavan (blue)
+```
+Hand-painted Indian watercolour architectural illustration with delicate sepia ink linework, bright clear morning light, on white watercolour paper. Wide 16:10 landscape. A proposed modern community building called SITEO Bhavan in a Karnataka city: a welcoming four-storey building in pale sandstone and white, blending contemporary architecture with Rajasthani details: a carved entrance arch, jharokha balconies, jali screens on the stair tower, and a small chhatri on the roof terrace. Seen from a gentle three-quarter angle at street level. Through large windows you can just make out a library with bookshelves on one floor and a gym on another. A wide entrance plaza with a few people: students with backpacks walking in, an elder with a young professional, and a family. Neem trees, bougainvillea and marigold planters line the front, and a few two-wheelers are parked to one side. Soft sky fading to white at the top and edges. Colour palette led by sky blue #3F86C6, with small accents of magenta pink #E0176F, marigold orange #F2901C, royal purple #722E8F and deep teal #00707F on warm sandstone neutrals. Hopeful, proud, realistic proportions, storybook quality. No text, no signboard lettering, no letters, no numbers, no logos, no watermark, no border.
+```
+Midjourney: `--ar 16:10 --style raw`
+
+### 13. `project-village`: Senior Citizen Village (teal)
+```
+Hand-painted Indian watercolour architectural illustration with delicate sepia ink linework, soft golden late-afternoon light, on white watercolour paper. Wide 16:10 landscape. A proposed peaceful senior citizen village near the Cauvery river in Karnataka: a cluster of single-storey cottages in pale sandstone and white with sloping terracotta-tiled roofs and small Rajasthani touches (carved door frames, a small chhatri pavilion), set around a green central garden with shaded walking paths, benches and a small lotus pond. A gentle ramp and handrails along the paths. Elderly couples walk slowly together, two grandparents sit on a bench with a visiting grandchild, and a nurse in a light uniform chats with a resident. Coconut palms, a large banyan tree and flowering bougainvillea, with the calm river and green hills softly visible in the background. Soft sky fading to white at the top and edges. Colour palette led by deep teal #00707F, with small accents of magenta pink #E0176F, sky blue #3F86C6, marigold orange #F2901C and royal purple #722E8F on warm sandstone neutrals. Calm, caring, dignified, realistic proportions, storybook quality. No text, no signboard lettering, no letters, no numbers, no logos, no watermark, no border.
+```
+Midjourney: `--ar 16:10 --style raw`
