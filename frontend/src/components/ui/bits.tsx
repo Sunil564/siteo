@@ -86,11 +86,11 @@ export function FiveWords({ size = "lg" }: { size?: "lg" | "sm" }) {
 }
 
 /** Closing band: the four ways to take part, each opening WhatsApp with a message. */
-export function JoinBand({ lang = "en" }: { lang?: Lang }) {
+export function JoinBand({ lang = "en", soft = false }: { lang?: Lang; soft?: boolean }) {
   const { WAYS_TO_JOIN } = getContent(lang);
   const t = (en: string, hi: string) => (lang === "hi" ? hi : en);
   return (
-    <section className="section relative overflow-hidden" aria-labelledby="join-title">
+    <section className={clsx("section relative overflow-hidden", soft && "bg-soft")} aria-labelledby="join-title">
       <Decor id="decor-diya" strength={0.2} fade="radial" className="-bottom-[14%] -left-[8%] hidden aspect-square w-[min(44rem,40%)] lg:block" />
       <div className="wrap relative z-[1]">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">

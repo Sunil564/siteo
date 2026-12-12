@@ -170,7 +170,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <JoinBand lang={lang} />
+      <JoinBand lang={lang} soft />
     </>
   );
 }

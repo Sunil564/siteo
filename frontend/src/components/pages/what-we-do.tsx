@@ -125,7 +125,7 @@ export function WhatWeDoPage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <JoinBand lang={lang} />
+      <JoinBand lang={lang} soft />
     </>
   );
 }

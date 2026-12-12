@@ -69,8 +69,8 @@ export function HomePage({ lang }: { lang: Lang }) {
       </section>
 
       {/* ---------- Expo 2026 ---------- */}
-      <section className="section relative overflow-hidden bg-soft !pt-[clamp(8rem,13vw,15rem)]" aria-labelledby="expo-title">
-        <Decor id="decor-toran" tile strength={0.5} className="inset-x-0 top-0 h-[clamp(4.5rem,7vw,8rem)]" />
+      <section className="section relative overflow-hidden bg-soft md:!pt-[clamp(8rem,13vw,15rem)]" aria-labelledby="expo-title">
+        <Decor id="decor-toran" tile strength={0.5} className="inset-x-0 top-0 hidden h-[clamp(4.5rem,7vw,8rem)] md:block" />
         <div className="wrap relative z-[1]">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <SectionHead
