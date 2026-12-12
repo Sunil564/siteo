@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import clsx from "clsx";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Arrow } from "@/components/ui/bits";
 import { Photo } from "@/components/ui/photo";
 import { lp, type Lang } from "@/lib/i18n";
@@ -31,6 +31,7 @@ export function HeroSlider({ lang = "en" }: { lang?: Lang }) {
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
   const count = SLIDES.length;
+  const touchX = useRef<number | null>(null);
   const go = useCallback((i: number) => setActive(((i % count) + count) % count), [count]);
 
   useEffect(() => {
@@ -62,6 +63,13 @@ export function HeroSlider({ lang = "en" }: { lang?: Lang }) {
       className="hero-slider"
       aria-roledescription="carousel"
       aria-label={t("About SITEO", "SITEO के बारे में")}
+      onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        if (touchX.current === null) return;
+        const dx = e.changedTouches[0].clientX - touchX.current;
+        touchX.current = null;
+        if (Math.abs(dx) > 50) go(active + (dx < 0 ? 1 : -1));
+      }}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") go(active + 1);
         if (e.key === "ArrowLeft") go(active - 1);
