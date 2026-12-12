@@ -31,7 +31,7 @@ export function AreasAccordion({ lang = "en" }: { lang?: Lang }) {
                 <span
                   aria-hidden
                   className={clsx(
-                    "relative mt-1 grid size-10 shrink-0 place-items-center rounded-full bg-[var(--tone-50)] text-[var(--tone-ink)] transition-transform duration-300",
+                    "relative mt-1 grid size-10 shrink-0 place-items-center rounded-full bg-[var(--tone-50)] text-[var(--tone-ink)] acc-icon",
                     isOpen && "rotate-45",
                   )}
                 >

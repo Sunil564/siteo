@@ -57,11 +57,10 @@ export function SectionHead({
 /** The five words as five logo blocks. Wipes up in sequence the first time it is seen. */
 export function FiveWords({ size = "lg" }: { size?: "lg" | "sm" }) {
   return (
-    <ul className="grid grid-cols-2 gap-0 sm:grid-cols-5" data-block-group>
+    <ul className="fw-loop grid grid-cols-2 gap-0 sm:grid-cols-5">
       {FIVE_WORDS.map((w, i) => (
         <li
           key={w.en}
-          data-block-reveal
           className={clsx(
             "on-tone relative flex flex-col justify-between",
             `tone-${w.tone}`,

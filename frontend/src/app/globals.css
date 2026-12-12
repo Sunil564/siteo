@@ -452,6 +452,52 @@ html[lang="hi"] .btn { font-weight: 600; }
 }
 }
 
-/* ---------- No motion anywhere: every change is instant ---------- */
-*, *::before, *::after { transition: none !important; animation: none !important; }
-html { scroll-behavior: auto !important; }
+/* ---------- Light motion: hover feedback only, composited properties (transform, opacity, colour) ---------- */
+.btn { transition: transform 160ms var(--ease-out), background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out), color 200ms; }
+.btn:active { transform: scale(0.97); }
+.btn .btn-icon { transition: transform 200ms var(--ease-out); }
+.btn:hover .btn-icon { transform: translateX(3px); }
+.link { transition: background-size 260ms var(--ease-out); }
+.card { transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), border-color 220ms; }
+a.card:hover, .card-hover:hover { transform: translateY(-2px); }
+.frame img { transition: transform 600ms var(--ease-out); }
+a:hover .frame img, .frame:hover img { transform: scale(1.025); }
+.hero-full-art img { transform: none !important; transition: none; }
+.hero-tab-text { transition: color 200ms; }
+.hero-arrow { transition: transform 160ms var(--ease-out), background 200ms; }
+.hero-arrow:hover { transform: translateY(-1px); }
+.hero-arrow:active { transform: scale(0.95); }
+.lang-toggle a { transition: background-color 200ms, color 200ms; }
+html { scroll-behavior: auto; }
+@media (hover: none) {
+  /* touch screens: no sticky hover lifts after a tap */
+  a.card:hover, .card-hover:hover, .hero-arrow:hover { transform: none; }
+  a:hover .frame img, .frame:hover img { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}
+
+/* ---------- Accordion and five-words loop ---------- */
+/* Accordion: panels slide open, the +/- icon turns */
+.acc-panel { transition: grid-template-rows 420ms var(--ease-out) !important; }
+.acc-icon { transition: transform 300ms var(--ease-out) !important; }
+
+/* Five words: the blocks rise in one after another, hold, drift out, and repeat.
+   Runs on its own timer, never tied to scrolling. */
+.fw-loop > li { animation: fw-cycle 9s var(--ease-out) infinite both !important; }
+.fw-loop > li:nth-child(2) { animation-delay: 0.15s !important; }
+.fw-loop > li:nth-child(3) { animation-delay: 0.3s !important; }
+.fw-loop > li:nth-child(4) { animation-delay: 0.45s !important; }
+.fw-loop > li:nth-child(5) { animation-delay: 0.6s !important; }
+@keyframes fw-cycle {
+  0%   { opacity: 0; transform: translateY(28px); }
+  9%   { opacity: 1; transform: none; }
+  80%  { opacity: 1; transform: none; }
+  89%  { opacity: 0; transform: translateY(-14px); }
+  100% { opacity: 0; transform: translateY(28px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-loop > li { animation: none !important; }
+  .acc-panel, .acc-icon { transition: none !important; }
+}

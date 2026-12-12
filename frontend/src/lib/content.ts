@@ -153,9 +153,9 @@ export const EXPO = {
   dates: "27 and 28 June 2026",
   hours: "9 AM to 6 PM",
   venue: "Varin International Residential School, Tumkur, Karnataka",
-  organiser: "Seervi Samaj Mahasabha Karnataka",
+  organiser: "Seervi Samaj Mahasabha Karnataka and Seervi Samaj Tumkur",
   // How the site credits the organisers wherever the expo and SITEO's start are told.
-  credit: "Held under the banner and with the support of Seervi Samaj Mahasabha Karnataka, it is where SITEO was launched.",
+  credit: "The expo was an initiative led by Seervi Samaj Mahasabha Karnataka and Seervi Samaj Tumkur, and the launchpad for SITEO.",
   theme: "Connect, network, grow",
   stats: [
     { value: 11000, suffix: "+", label: "visitors", tone: "orange" as Tone },

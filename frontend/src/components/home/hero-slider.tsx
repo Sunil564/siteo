@@ -119,12 +119,12 @@ export function HeroSlider({ lang = "en" }: { lang?: Lang }) {
             </h2>
             <p className="t-lead mt-5 max-w-[34rem] !text-ink">
               <span className="sm:hidden">
-                {t("Tumkur, June 2026, under the banner of Seervi Samaj Mahasabha Karnataka.", "तुमकुर, जून 2026, सीरवी समाज महासभा कर्नाटक के बैनर तले।")}
+                {t("Tumkur, June 2026. An initiative led by Seervi Samaj Mahasabha Karnataka and Seervi Samaj Tumkur.", "तुमकुर, जून 2026। सीरवी समाज महासभा कर्नाटक और सीरवी समाज तुमकुर के नेतृत्व में एक पहल।")}
               </span>
               <span className="hidden sm:inline">
                 {t(
-                  "27 and 28 June 2026 at Varin International Residential School, Tumkur, under the banner and with the support of Seervi Samaj Mahasabha Karnataka. The expo brought the community together, and it is where SITEO began.",
-                  "27 और 28 जून 2026, वरिन इंटरनेशनल रेज़िडेंशियल स्कूल, तुमकुर में, सीरवी समाज महासभा कर्नाटक के बैनर तले और उनके सहयोग से। इस एक्सपो ने पूरे समाज को एक साथ लाया, और यहीं से SITEO की शुरुआत हुई।",
+                  "27 and 28 June 2026 at Varin International Residential School, Tumkur. An initiative led by Seervi Samaj Mahasabha Karnataka and Seervi Samaj Tumkur, the expo brought the community together and became the launchpad for SITEO.",
+                  "27 और 28 जून 2026, वरिन इंटरनेशनल रेज़िडेंशियल स्कूल, तुमकुर। सीरवी समाज महासभा कर्नाटक और सीरवी समाज तुमकुर के नेतृत्व में हुई इस पहल ने पूरे समाज को एक साथ लाया, और यही SITEO का लॉन्चपैड बना।",
                 )}
               </span>
             </p>

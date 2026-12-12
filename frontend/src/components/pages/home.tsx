@@ -17,9 +17,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       {/* ---------- Hero: two full-screen slides ---------- */}
       <HeroSlider lang={lang} />
 
-      {/* ---------- Motto + five words ----------
-          Wrapped in a div React owns: GSAP pins the section by wrapping it in a
-          pin-spacer, and React must never be asked to remove a node it no longer parents. */}
+      {/* ---------- Motto + five words (the blocks loop on their own; see .fw-loop) ---------- */}
       <div>
       <section className="section relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-soft !py-[calc(var(--header-h)+1.5rem)] lg:!py-[calc(var(--header-h)+2rem)]" aria-labelledby="motto-title">
         <Decor id="decor-stepwell" strength={0.4} fade="top" className="bottom-[clamp(5rem,9vw,9rem)] right-[-2%] hidden aspect-[5/4] w-[min(52rem,46%)] lg:block" />
