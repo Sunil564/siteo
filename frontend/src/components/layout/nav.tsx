@@ -32,14 +32,7 @@ export function Nav() {
   }, []);
 
   useEffect(() => {
-    const lenis = window.__lenis;
-    if (open) {
-      lenis?.stop();
-      document.body.style.overflow = "hidden";
-    } else {
-      lenis?.start();
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -154,15 +147,10 @@ export function Nav() {
               { href: "/", label: "Home" },
               ...NAV,
               { href: "/contact", label: "Contact" },
-            ].map((item, i) => (
+            ].map((item) => (
               <li
                 key={item.href}
                 className="border-b border-line"
-                style={{
-                  transform: open ? "none" : "translateY(10px)",
-                  opacity: open ? 1 : 0,
-                  transition: `transform 400ms var(--ease-out) ${open ? i * 40 : 0}ms, opacity 400ms var(--ease-out) ${open ? i * 40 : 0}ms`,
-                }}
               >
                 <Link
                   href={lp(lang, item.href)}

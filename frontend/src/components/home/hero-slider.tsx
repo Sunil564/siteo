@@ -2,12 +2,10 @@
 
 import Link from "next/link";
 import clsx from "clsx";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Arrow } from "@/components/ui/bits";
 import { Photo } from "@/components/ui/photo";
 import { lp, type Lang } from "@/lib/i18n";
-
-const INTERVAL = 5500;
 
 const SLIDES = [
   { id: "siteo", label: "SITEO", labelHi: "SITEO", tone: "pink" },
@@ -22,30 +20,16 @@ const SITEO_ART = { desktop: "/art/hero-siteo-desktop.jpg", mobile: "/art/hero-s
  * Full-screen hero, two slides that crossfade:
  * 1. What SITEO is (just launched, mostly being planned), over a faint triptych.
  * 2. Seervi Business Expo 2026, with a bento grid of real photos.
- * Loops continuously (pauses only while the browser tab is hidden); no autoplay under reduced motion.
+ * Changes only when the visitor picks a slide: no autoplay, no transitions.
  */
 export function HeroSlider({ lang = "en" }: { lang?: Lang }) {
   const t = (en: string, hi: string) => (lang === "hi" ? hi : en);
   const label = (i: number) => (lang === "hi" ? SLIDES[i].labelHi : SLIDES[i].label);
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [still, setStill] = useState(false);
   const count = SLIDES.length;
   const touchX = useRef<number | null>(null);
   const go = useCallback((i: number) => setActive(((i % count) + count) % count), [count]);
 
-  useEffect(() => {
-    setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    const onVis = () => setPaused(document.hidden);
-    document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
-  }, []);
-
-  useEffect(() => {
-    if (paused || still) return;
-    const t = window.setTimeout(() => go(active + 1), INTERVAL);
-    return () => window.clearTimeout(t);
-  }, [active, paused, still, go]);
 
   const slideProps = (i: number) => ({
     className: clsx("hero-slide", `tone-${SLIDES[i].tone}`),
@@ -74,7 +58,6 @@ export function HeroSlider({ lang = "en" }: { lang?: Lang }) {
         if (e.key === "ArrowRight") go(active + 1);
         if (e.key === "ArrowLeft") go(active - 1);
       }}
-      data-paused={paused || still ? "" : undefined}
     >
       {/* ---- 1. SITEO: simple and direct ---- */}
       <div {...slideProps(0)} data-on-art={SITEO_ART.ready ? "" : undefined}>
@@ -174,7 +157,7 @@ export function HeroSlider({ lang = "en" }: { lang?: Lang }) {
               onClick={() => go(i)}
             >
               <span className="hero-tab-bar">
-                <span key={i === active ? `on-${active}` : "off"} className="hero-tab-fill" style={{ animationDuration: `${INTERVAL}ms` }} />
+                <span key={i === active ? `on-${active}` : "off"} className="hero-tab-fill" />
               </span>
               <span className="hero-tab-text">{label(i)}</span>
             </button>

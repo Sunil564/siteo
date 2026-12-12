@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Figtree, Mukta, Poppins } from "next/font/google";
 import "./globals.css";
-import { Preloader } from "@/components/brand/preloader";
-import { MotionRoot } from "@/components/motion/motion-root";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { SITE } from "@/lib/site";
@@ -28,7 +26,7 @@ export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width"
 
 // Hide reveal targets before first paint, only when motion is allowed.
 // Also set <html lang> for Hindi pages before paint, so the Devanagari font applies at once.
-const motionScript = `try{var d=document.documentElement;if(/^\\/hi(\\/|$)/.test(location.pathname))d.lang='hi';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('js-motion')}catch(e){}`;
+const motionScript = `try{var d=document.documentElement;if(/^\\/hi(\\/|$)/.test(location.pathname))d.lang='hi'}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -38,11 +36,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a href="#main" className="skip">Skip to content / सामग्री पर जाएँ</a>
-        <Preloader />
         <Nav />
         <main id="main">{children}</main>
         <Footer />
-        <MotionRoot />
       </body>
     </html>
   );
