@@ -117,10 +117,10 @@ export function HeroSlider() {
             </p>
             <h2 className="t-hero mt-4 !text-[clamp(2.2rem,4vw,5.25rem)]">Two days. 11,000+ visitors. 70+ exhibitors.</h2>
             <p className="t-lead mt-5 max-w-[34rem] !text-ink">
-              <span className="sm:hidden">Tumkur, June 2026, led by Seervi Samaj Mahasabha Karnataka.</span>
+              <span className="sm:hidden">Tumkur, June 2026, under the banner of Seervi Samaj Mahasabha Karnataka.</span>
               <span className="hidden sm:inline">
-                27 and 28 June 2026 at Varin International Residential School, Tumkur, under the leadership of Seervi Samaj Mahasabha
-                Karnataka. The expo brought the community together, and it is where SITEO began.
+                27 and 28 June 2026 at Varin International Residential School, Tumkur, under the banner and with the support of Seervi Samaj
+                Mahasabha Karnataka. The expo brought the community together, and it is where SITEO began.
               </span>
             </p>
             <div className="mt-7">
