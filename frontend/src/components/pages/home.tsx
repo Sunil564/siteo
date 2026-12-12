@@ -17,9 +17,9 @@ export function HomePage({ lang }: { lang: Lang }) {
       {/* ---------- Hero: two full-screen slides ---------- */}
       <HeroSlider lang={lang} />
 
-      {/* ---------- Motto + five words (the blocks loop on their own; see .fw-loop) ---------- */}
-      <div>
-      <section className="section relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-soft !py-[calc(var(--header-h)+1.5rem)] lg:!py-[calc(var(--header-h)+2rem)]" aria-labelledby="motto-title">
+      {/* ---------- Motto + five words: pins and wipes the blocks in with the scroll (CSS only; see .fw-track) ---------- */}
+      <div className="fw-track">
+      <section className="fw-pin section relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-soft !py-[calc(var(--header-h)+1.5rem)] lg:!py-[calc(var(--header-h)+2rem)]" aria-labelledby="motto-title">
         <Decor id="decor-stepwell" strength={0.4} fade="top" className="bottom-[clamp(5rem,9vw,9rem)] right-[-2%] hidden aspect-[5/4] w-[min(52rem,46%)] lg:block" />
         <div className="wrap relative z-[1]">
           <div className="max-w-[46rem]">

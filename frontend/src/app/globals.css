@@ -354,7 +354,9 @@ a.card:hover, .card-hover:hover {
 .hero-tab { flex: 1; max-width: 12rem; min-height: 44px; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; text-align: left; cursor: pointer; }
 .hero-tab-bar { position: relative; height: 3px; border-radius: 3px; background: rgba(23,32,51,0.15); overflow: hidden; }
 .hero-tab-fill { position: absolute; inset: 0; background: var(--tone); transform: scaleX(0); transform-origin: left; }
-.hero-tab[aria-current] .hero-tab-fill { transform: scaleX(1); }
+.hero-tab[aria-current] .hero-tab-fill { animation: hero-fill linear forwards; }
+.hero-slider[data-paused] .hero-tab[aria-current] .hero-tab-fill { animation-play-state: paused; }
+@keyframes hero-fill { to { transform: scaleX(1); } }
 .hero-tab-text { font-size: 0.8rem; font-weight: 600; color: var(--ink-2); }
 .hero-tab[aria-current] .hero-tab-text, .hero-tab:hover .hero-tab-text { color: var(--ink); }
 .hero-arrow {
@@ -483,13 +485,16 @@ html { scroll-behavior: auto; }
 .acc-panel { transition: grid-template-rows 420ms var(--ease-out) !important; }
 .acc-icon { transition: transform 300ms var(--ease-out) !important; }
 
-/* Five words: the blocks rise in one after another, hold, drift out, and repeat.
-   Runs on its own timer, never tied to scrolling. */
-.fw-loop > li { animation: fw-cycle 9s var(--ease-out) infinite both !important; }
-.fw-loop > li:nth-child(2) { animation-delay: 0.15s !important; }
-.fw-loop > li:nth-child(3) { animation-delay: 0.3s !important; }
-.fw-loop > li:nth-child(4) { animation-delay: 0.45s !important; }
-.fw-loop > li:nth-child(5) { animation-delay: 0.6s !important; }
+/* Five words.
+   Browsers with scroll-driven animations (CSS only, runs off the main thread):
+     - home, large screens: the section pins while you scroll and the blocks wipe in
+       one after another; scrolling back up wipes them out again.
+     - elsewhere / phones: each block wipes in as it enters the screen, and back out on the way up.
+   Other browsers: the blocks loop on their own timer instead. */
+@keyframes fw-wipe {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(24px); }
+  to   { clip-path: inset(0 0 0 0); transform: none; }
+}
 @keyframes fw-cycle {
   0%   { opacity: 0; transform: translateY(28px); }
   9%   { opacity: 1; transform: none; }
@@ -497,7 +502,52 @@ html { scroll-behavior: auto; }
   89%  { opacity: 0; transform: translateY(-14px); }
   100% { opacity: 0; transform: translateY(28px); }
 }
+@supports (animation-timeline: view()) {
+  /* overflow:hidden would make the section its own scroller and freeze view(); clip crops the same without that */
+  .fw-pin { overflow: clip; }
+  .fw-loop > li { animation: fw-wipe linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  .fw-loop > li:nth-child(2) { animation-range: entry 10% cover 34%; }
+  .fw-loop > li:nth-child(3) { animation-range: entry 20% cover 38%; }
+  .fw-loop > li:nth-child(4) { animation-range: entry 30% cover 42%; }
+  .fw-loop > li:nth-child(5) { animation-range: entry 40% cover 46%; }
+
+  @media (min-width: 768px) and (min-height: 700px) {
+    .fw-track { height: 210svh; view-timeline: --fw block; }
+    .fw-track > .fw-pin { position: sticky; top: 0; height: 100svh; min-height: 0; }
+    .fw-track .fw-loop > li { animation-timeline: --fw; }
+    .fw-track .fw-loop > li:nth-child(1) { animation-range: contain 0% contain 30%; }
+    .fw-track .fw-loop > li:nth-child(2) { animation-range: contain 12% contain 42%; }
+    .fw-track .fw-loop > li:nth-child(3) { animation-range: contain 24% contain 54%; }
+    .fw-track .fw-loop > li:nth-child(4) { animation-range: contain 36% contain 66%; }
+    .fw-track .fw-loop > li:nth-child(5) { animation-range: contain 48% contain 78%; }
+  }
+}
+@supports not (animation-timeline: view()) {
+  .fw-loop > li { animation: fw-cycle 9s var(--ease-out) infinite both; }
+  .fw-loop > li:nth-child(2) { animation-delay: 0.15s; }
+  .fw-loop > li:nth-child(3) { animation-delay: 0.3s; }
+  .fw-loop > li:nth-child(4) { animation-delay: 0.45s; }
+  .fw-loop > li:nth-child(5) { animation-delay: 0.6s; }
+}
 @media (prefers-reduced-motion: reduce) {
   .fw-loop > li { animation: none !important; }
   .acc-panel, .acc-icon { transition: none !important; }
+}
+
+/* ---------- Hero slideshow: crossfade, copy and bento step in ---------- */
+.hero-slide { transition: opacity 700ms cubic-bezier(0.45, 0, 0.25, 1), visibility 0s linear 700ms; }
+.hero-slide[data-active] { transition: opacity 700ms cubic-bezier(0.45, 0, 0.25, 1), visibility 0s; }
+.hero-slide-copy > * { transition: opacity 550ms var(--ease-out), transform 550ms var(--ease-out); }
+.hero-slide:not([data-active]) .hero-slide-copy > * { opacity: 0; transform: translateY(14px); }
+.hero-slide[data-active] .hero-slide-copy > :nth-child(2) { transition-delay: 60ms; }
+.hero-slide[data-active] .hero-slide-copy > :nth-child(3) { transition-delay: 120ms; }
+.hero-slide[data-active] .hero-slide-copy > :nth-child(4) { transition-delay: 180ms; }
+.hero-bento .frame { transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
+.hero-slide:not([data-active]) .hero-bento .frame { opacity: 0; transform: translateY(16px); }
+.hero-slide[data-active] .hb-b { transition-delay: 80ms; }
+.hero-slide[data-active] .hb-c { transition-delay: 160ms; }
+.hero-slide[data-active] .hb-d { transition-delay: 220ms; }
+.hero-slide[data-active] .hb-e { transition-delay: 280ms; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-tab-fill { animation: none !important; transform: scaleX(1); }
 }
