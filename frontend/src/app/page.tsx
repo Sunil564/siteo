@@ -38,7 +38,7 @@ export default function Home() {
 
       {/* ---------- What SITEO does ---------- */}
       <section className="section relative overflow-hidden" aria-labelledby="areas-title">
-        <Decor id="decor-banyan" strength={0.2} fade="radial" className="-bottom-[10%] -left-[10%] aspect-square w-[min(56rem,90%)] lg:w-[min(56rem,48%)]" />
+        <Decor id="decor-banyan" strength={0.2} fade="radial" className="-bottom-[10%] -left-[10%] hidden aspect-square w-[min(56rem,48%)] lg:block" />
         <div className="wrap relative z-[1]">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
@@ -54,6 +54,8 @@ export default function Home() {
             </div>
             <AreasAccordion />
           </div>
+          {/* phones: the banyan shown whole beneath the cards */}
+          <Decor id="decor-banyan" strength={0.45} fade="radial" className="!relative mx-auto -mb-6 mt-6 block aspect-square w-[min(26rem,92%)] lg:!hidden" />
         </div>
       </section>
 

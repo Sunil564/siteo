@@ -4,7 +4,7 @@ import { BHAVAN, VILLAGE } from "@/lib/content";
 /** The two flagship projects with their concept renders. Used on Home and What we do. */
 export function FlagshipProjects() {
   return (
-    <div className="grid gap-[clamp(4rem,8vw,8rem)]">
+    <div className="grid gap-10 sm:gap-14 lg:gap-[clamp(4rem,8vw,8rem)]">
       {/* ---- SITEO Bhavan: elevation beside its floor plan ---- */}
       <article className="tone-blue grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-14">
         <Photo id="project-bhavan" className="aspect-[4/5] lg:col-span-5 lg:aspect-[2/3] [&_img]:object-top" sizes="(min-width: 1024px) 40vw, 100vw" data-reveal />
@@ -34,7 +34,7 @@ export function FlagshipProjects() {
       </article>
 
       {/* ---- Senior Citizen Village: gate, facts, then what's inside ---- */}
-      <article className="tone-teal">
+      <article className="tone-teal border-t border-line pt-10 sm:border-0 sm:pt-0">
         <Photo id="project-village" className="aspect-[16/10] sm:aspect-[21/9] lg:aspect-[3/1]" sizes="100vw" data-reveal />
         <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">

@@ -88,7 +88,7 @@ export function FiveWords({ size = "lg" }: { size?: "lg" | "sm" }) {
 export function JoinBand() {
   return (
     <section className="section relative overflow-hidden" aria-labelledby="join-title">
-      <Decor id="decor-diya" strength={0.2} fade="radial" className="-bottom-[14%] -left-[8%] aspect-square w-[min(44rem,80%)] lg:w-[min(44rem,40%)]" />
+      <Decor id="decor-diya" strength={0.2} fade="radial" className="-bottom-[14%] -left-[8%] hidden aspect-square w-[min(44rem,40%)] lg:block" />
       <div className="wrap relative z-[1]">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
@@ -124,6 +124,8 @@ export function JoinBand() {
             ))}
           </ul>
         </div>
+        {/* phones: the diya shown whole beneath the cards */}
+        <Decor id="decor-diya" strength={0.5} fade="radial" className="!relative mx-auto -mb-8 mt-4 block aspect-square w-[min(22rem,80%)] lg:!hidden" />
       </div>
     </section>
   );

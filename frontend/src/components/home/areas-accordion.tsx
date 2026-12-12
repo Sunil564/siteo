@@ -17,12 +17,12 @@ export function AreasAccordion() {
             <h3>
               <button
                 type="button"
-                className="flex w-full items-start gap-5 p-7 text-left md:p-9"
+                className="flex w-full items-start gap-4 p-6 text-left sm:gap-5 md:p-9"
                 aria-expanded={isOpen}
                 aria-controls={id}
                 onClick={() => setOpen(isOpen ? -1 : i)}
               >
-                <span className="mt-2 block h-2 w-10 shrink-0 bg-[var(--tone)]" />
+                <span className="mt-2 hidden h-2 w-10 shrink-0 bg-[var(--tone)] sm:block" />
                 <span className="flex-1">
                   <span className="t-h3 block">{a.title}</span>
                   <span className="mt-2 block text-ink-2">{a.text}</span>
