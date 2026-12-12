@@ -251,9 +251,9 @@ a:hover .frame img, .frame:hover img { transform: scale(1.025); }
   inset: 0;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 900ms var(--ease-out), visibility 0s linear 900ms;
+  transition: opacity 700ms cubic-bezier(0.45, 0, 0.25, 1), visibility 0s linear 700ms;
 }
-.hero-slide[data-active] { opacity: 1; visibility: visible; transition: opacity 900ms var(--ease-out), visibility 0s; z-index: 1; }
+.hero-slide[data-active] { opacity: 1; visibility: visible; transition: opacity 700ms cubic-bezier(0.45, 0, 0.25, 1), visibility 0s; z-index: 1; }
 .hero-slide-art { position: absolute; inset: 0; background: var(--tone-50); }
 .hero-slide-art img {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -274,11 +274,11 @@ a:hover .frame img, .frame:hover img { transform: scale(1.025); }
   padding-top: calc(var(--header-h) + clamp(1rem, 4vh, 3rem));
 }
 .hero-slide-copy { max-width: 44rem; }
-.hero-slide-copy > * { transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+.hero-slide-copy > * { transition: opacity 550ms var(--ease-out), transform 550ms var(--ease-out); }
 .hero-slide:not([data-active]) .hero-slide-copy > * { opacity: 0; transform: translateY(14px); }
-.hero-slide[data-active] .hero-slide-copy > :nth-child(2) { transition-delay: 80ms; }
-.hero-slide[data-active] .hero-slide-copy > :nth-child(3) { transition-delay: 160ms; }
-.hero-slide[data-active] .hero-slide-copy > :nth-child(4) { transition-delay: 240ms; }
+.hero-slide[data-active] .hero-slide-copy > :nth-child(2) { transition-delay: 60ms; }
+.hero-slide[data-active] .hero-slide-copy > :nth-child(3) { transition-delay: 120ms; }
+.hero-slide[data-active] .hero-slide-copy > :nth-child(4) { transition-delay: 180ms; }
 .hero-slide-label {
   display: inline-flex; align-items: center; gap: 0.5rem;
   padding: 0.35rem 0.75rem; border-radius: 999px;
@@ -362,7 +362,7 @@ a:hover .frame img, .frame:hover img { transform: scale(1.025); }
   .hb-b, .hb-e { display: block; }
 }
 .hero-slide:not([data-active]) .hero-bento .frame { opacity: 0; transform: translateY(16px); }
-.hero-bento .frame { transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+.hero-bento .frame { transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
 .hero-slide[data-active] .hb-b { transition-delay: 80ms; }
 .hero-slide[data-active] .hb-c { transition-delay: 160ms; }
 .hero-slide[data-active] .hb-d { transition-delay: 220ms; }

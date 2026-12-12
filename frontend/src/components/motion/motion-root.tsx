@@ -20,7 +20,7 @@ declare global {
  *  - Lenis smooth scrolling, driven by GSAP's ticker so ScrollTrigger stays in sync.
  *  - [data-hero-item]   hero entrance, once per page, after the preloader.
  *  - [data-reveal]      a short rise-and-fade the first time a block enters view.
- *  - [data-block-reveal] colour blocks wipe up in sequence (the five words).
+ *  - [data-block-group] the five words: section pins, blocks wipe in and out with the scroll.
  *  - [data-count]       figures count up once.
  * Under prefers-reduced-motion none of this runs and nothing is hidden.
  */
@@ -113,16 +113,31 @@ export function MotionRoot() {
         });
       });
 
-      // Colour-block wipes
+      // The five words: the section pins and the blocks wipe in with the scroll.
+      // Scrolling back up wipes them out again; down brings them back. Same on phones.
       gsap.utils.toArray<HTMLElement>("[data-block-group]").forEach((group) => {
         const blocks = group.querySelectorAll("[data-block-reveal]");
-        gsap.to(blocks, {
-          clipPath: "inset(0 0 0% 0)",
-          duration: 0.9,
-          ease: "expo.out",
-          stagger: 0.09,
-          scrollTrigger: { trigger: group, start: "top 80%", once: true },
-        });
+        const section = group.closest("section") ?? group;
+        gsap
+          .timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: section,
+              // pin when the whole section is on screen: its top on short sections, its bottom on tall ones
+              start: () => (section.offsetHeight >= window.innerHeight ? "bottom bottom" : "top top"),
+              end: () => "+=" + Math.round(window.innerHeight * 1.1),
+              pin: true,
+              scrub: 0.8,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
+          })
+          .fromTo(
+            blocks,
+            { clipPath: "inset(0 0 100% 0)", y: 24 },
+            { clipPath: "inset(0 0 0% 0)", y: 0, duration: 1, stagger: 0.35 },
+          )
+          .to({}, { duration: 0.4 }); // a short hold with all five showing before it unpins
       });
 
       // Count-ups

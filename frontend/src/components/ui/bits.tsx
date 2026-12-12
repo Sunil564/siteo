@@ -65,7 +65,7 @@ export function FiveWords({ size = "lg" }: { size?: "lg" | "sm" }) {
             "on-tone relative flex flex-col justify-between",
             `tone-${w.tone}`,
             size === "lg" ? "p-5 md:p-7" : "p-4",
-            i === 4 ? "col-span-2 aspect-[2/1] sm:col-span-1 sm:aspect-square" : size === "lg" ? "aspect-square" : "aspect-[4/3]",
+            i === 4 ? "col-span-2 aspect-[3/1] sm:col-span-1 sm:aspect-square" : size === "lg" ? "aspect-[4/3] sm:aspect-square" : "aspect-[4/3]",
           )}
           style={{ background: `var(--${w.tone})` }}
         >

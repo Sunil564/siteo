@@ -16,7 +16,7 @@ export default function Home() {
       <HeroSlider />
 
       {/* ---------- Motto + five words ---------- */}
-      <section className="section relative overflow-hidden bg-soft" aria-labelledby="motto-title">
+      <section className="section relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-soft !py-[calc(var(--header-h)+1.5rem)] lg:!py-[calc(var(--header-h)+2rem)]" aria-labelledby="motto-title">
         <Decor id="decor-stepwell" strength={0.4} fade="top" className="bottom-[clamp(5rem,9vw,9rem)] right-[-2%] hidden aspect-[5/4] w-[min(52rem,46%)] lg:block" />
         <div className="wrap relative z-[1]">
           <div className="max-w-[46rem]">
@@ -30,7 +30,7 @@ export default function Home() {
               {SITE.mottoEn} Each colour in the SITEO logo stands for one of them.
             </p>
           </div>
-          <div className="mt-12 md:mt-16">
+          <div className="mt-8 md:mt-12">
             <FiveWords />
           </div>
         </div>

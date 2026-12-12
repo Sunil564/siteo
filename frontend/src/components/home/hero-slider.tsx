@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Arrow } from "@/components/ui/bits";
 import { Photo } from "@/components/ui/photo";
 
-const INTERVAL = 8000;
+const INTERVAL = 5500;
 
 const SLIDES = [
   { id: "siteo", label: "SITEO", tone: "pink" },
@@ -21,7 +21,7 @@ const SITEO_ART = { desktop: "/art/hero-siteo-desktop.jpg", mobile: "/art/hero-s
  * Full-screen hero, two slides that crossfade:
  * 1. What SITEO is (just launched, mostly being planned), over a faint triptych.
  * 2. Seervi Business Expo 2026, with a bento grid of real photos.
- * Auto-advances, pauses on hover, focus or a hidden tab; never under reduced motion.
+ * Loops continuously (pauses only while the browser tab is hidden); no autoplay under reduced motion.
  */
 export function HeroSlider() {
   const [active, setActive] = useState(0);
@@ -59,10 +59,6 @@ export function HeroSlider() {
       className="hero-slider"
       aria-roledescription="carousel"
       aria-label="About SITEO"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") go(active + 1);
         if (e.key === "ArrowLeft") go(active - 1);
