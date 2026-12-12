@@ -2,10 +2,11 @@
 
 import clsx from "clsx";
 import { useState } from "react";
-import { AREAS } from "@/lib/content";
+import { getContent, type Lang } from "@/lib/i18n";
 
 /** "What SITEO does": each area shows its summary; open one to see what it covers and where it stands. */
-export function AreasAccordion() {
+export function AreasAccordion({ lang = "en" }: { lang?: Lang }) {
+  const { AREAS } = getContent(lang);
   const [open, setOpen] = useState(0);
   return (
     <ul className="grid gap-4 lg:col-span-8">
@@ -52,7 +53,7 @@ export function AreasAccordion() {
                     ))}
                   </ul>
                   <div className="rounded-xl bg-[var(--tone-50)] p-5">
-                    <p className="text-sm font-semibold text-[var(--tone-ink)]">Where it stands</p>
+                    <p className="text-sm font-semibold text-[var(--tone-ink)]">{lang === "hi" ? "अभी की स्थिति" : "Where it stands"}</p>
                     <p className="mt-2 text-ink">{a.status}</p>
                   </div>
                 </div>

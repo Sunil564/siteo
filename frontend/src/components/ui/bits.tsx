@@ -1,7 +1,8 @@
 import Link from "next/link";
 import clsx from "clsx";
 import type { Tone } from "@/lib/photos";
-import { FIVE_WORDS, WAYS_TO_JOIN } from "@/lib/content";
+import { FIVE_WORDS } from "@/lib/content";
+import { getContent, lp, type Lang } from "@/lib/i18n";
 import { whatsappLink } from "@/lib/site";
 import { Decor } from "./decor";
 
@@ -85,7 +86,9 @@ export function FiveWords({ size = "lg" }: { size?: "lg" | "sm" }) {
 }
 
 /** Closing band: the four ways to take part, each opening WhatsApp with a message. */
-export function JoinBand() {
+export function JoinBand({ lang = "en" }: { lang?: Lang }) {
+  const { WAYS_TO_JOIN } = getContent(lang);
+  const t = (en: string, hi: string) => (lang === "hi" ? hi : en);
   return (
     <section className="section relative overflow-hidden" aria-labelledby="join-title">
       <Decor id="decor-diya" strength={0.2} fade="radial" className="-bottom-[14%] -left-[8%] hidden aspect-square w-[min(44rem,40%)] lg:block" />
@@ -93,14 +96,17 @@ export function JoinBand() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <h2 id="join-title" className="t-h2" data-reveal>
-              Four ways to be part of SITEO
+              {t("Four ways to be part of SITEO", "SITEO से जुड़ने के चार तरीके")}
             </h2>
             <p className="t-lead mt-6" data-reveal>
-              Pick the one that fits you. Each button opens WhatsApp with a short message ready to send, and the team replies from there.
+              {t(
+                "Pick the one that fits you. Each button opens WhatsApp with a short message ready to send, and the team replies from there.",
+                "जो आपको ठीक लगे, वह चुनें। हर बटन व्हाट्सऐप में एक छोटा संदेश तैयार करके खोलता है, और टीम वहीं जवाब देती है।",
+              )}
             </p>
             <div className="mt-8 flex flex-wrap gap-3" data-reveal>
-              <Link href="/contact" className="btn btn-primary">
-                Contact the team <Arrow />
+              <Link href={lp(lang, "/contact")} className="btn btn-primary">
+                {t("Contact the team", "टीम से संपर्क करें")} <Arrow />
               </Link>
             </div>
           </div>
@@ -114,10 +120,12 @@ export function JoinBand() {
                   className={clsx("card group flex h-full flex-col p-6 md:p-7", `tone-${w.tone}`)}
                 >
                   <span className="block h-1.5 w-10 bg-[var(--tone)] transition-[width] duration-300 group-hover:w-16" />
-                  <span className="t-h3 mt-6">Join as {/^[aeiou]/i.test(w.title) ? "an" : "a"} {w.title.toLowerCase()}</span>
+                  <span className="t-h3 mt-6">
+                    {lang === "hi" ? `${w.title} के रूप में जुड़ें` : `Join as ${/^[aeiou]/i.test(w.title) ? "an" : "a"} ${w.title.toLowerCase()}`}
+                  </span>
                   <span className="mt-3 text-ink-2">{w.text}</span>
                   <span className="mt-6 inline-flex items-center gap-2 pt-2 font-semibold text-[var(--tone-ink)]">
-                    <WhatsAppIcon className="size-[18px]" /> Message on WhatsApp
+                    <WhatsAppIcon className="size-[18px]" /> {t("Message on WhatsApp", "व्हाट्सऐप पर संदेश भेजें")}
                   </span>
                 </a>
               </li>

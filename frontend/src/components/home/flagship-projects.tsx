@@ -1,8 +1,10 @@
 import { Photo } from "@/components/ui/photo";
-import { BHAVAN, VILLAGE } from "@/lib/content";
+import { getContent, type Lang } from "@/lib/i18n";
 
 /** The two flagship projects with their concept renders. Used on Home and What we do. */
-export function FlagshipProjects() {
+export function FlagshipProjects({ lang = "en" }: { lang?: Lang }) {
+  const { BHAVAN, VILLAGE } = getContent(lang);
+  const t = (en: string, hi: string) => (lang === "hi" ? hi : en);
   return (
     <div className="grid gap-10 sm:gap-14 lg:gap-[clamp(4rem,8vw,8rem)]">
       {/* ---- SITEO Bhavan: elevation beside its floor plan ---- */}
@@ -19,7 +21,7 @@ export function FlagshipProjects() {
           <p className="t-lead mt-5" data-reveal>
             {BHAVAN.text}
           </p>
-          <ol className="mt-9 border-t border-line" aria-label="Floor by floor" data-reveal>
+          <ol className="mt-9 border-t border-line" aria-label={t("Floor by floor", "मंज़िल दर मंज़िल")} data-reveal>
             {BHAVAN.floors.map((f) => (
               <li key={f.floor} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
                 <span className="font-semibold text-[var(--tone-ink)]">{f.floor}</span>
@@ -69,7 +71,7 @@ export function FlagshipProjects() {
             ))}
           </ul>
         </div>
-        <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 lg:mt-14" aria-label="Inside the village">
+        <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 lg:mt-14" aria-label={t("Inside the village", "ग्राम के भीतर")}>
           {VILLAGE.places.map((p) => (
             <li key={p.photo} className="relative" data-reveal>
               <Photo id={p.photo} className="aspect-[5/2]" sizes="(min-width: 768px) 25vw, 50vw" />

@@ -5,11 +5,21 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import clsx from "clsx";
 import { SiteoLogo } from "@/components/brand/logo";
-import { NAV } from "@/lib/site";
+import { NAV, NAV_HI } from "@/lib/site";
+import { basePath, langFromPath, lp } from "@/lib/i18n";
 
 export function Nav() {
-  const pathname = usePathname();
+  const pathname = usePathname() || "/";
+  const lang = langFromPath(pathname);
+  const base = basePath(pathname);
+  const label = (href: string, en: string) => (lang === "hi" ? NAV_HI[href] ?? en : en);
+  const t = (en: string, hi: string) => (lang === "hi" ? hi : en);
   const [open, setOpen] = useState(false);
+
+  // Keep <html lang> in step on client-side moves between languages.
+  useEffect(() => {
+    document.documentElement.lang = lang === "hi" ? "hi" : "en-IN";
+  }, [lang]);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => setOpen(false), [pathname]);
@@ -35,8 +45,7 @@ export function Nav() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(href + "/");
+  const isActive = (href: string) => base === href || base.startsWith(href + "/");
 
   return (
     <>
@@ -50,18 +59,18 @@ export function Nav() {
       >
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
           <Link
-            href="/"
+            href={lp(lang, "/")}
             className="flex min-h-[44px] shrink-0 items-center gap-3"
-            aria-label="SITEO home"
+            aria-label={t("SITEO home", "SITEO होम")}
           >
             <SiteoLogo className="w-[7.5rem]" title="SITEO" />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label={t("Main", "मुख्य")} className="hidden items-center gap-1 lg:flex">
             {NAV.map((item) => (
               <Link
                 key={item.href}
-                href={item.href}
+                href={lp(lang, item.href)}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={clsx(
                   "relative rounded-lg px-3.5 py-2.5 text-[0.975rem] font-medium transition-colors",
@@ -70,7 +79,7 @@ export function Nav() {
                     : "text-ink-2 hover:bg-surface hover:text-ink",
                 )}
               >
-                {item.label}
+                {label(item.href, item.label)}
                 {isActive(item.href) && (
                   <span className="absolute inset-x-3.5 -bottom-0.5 h-[3px] bg-[linear-gradient(90deg,var(--pink),var(--blue),var(--orange),var(--purple),var(--teal))]" />
                 )}
@@ -79,18 +88,27 @@ export function Nav() {
           </nav>
 
           <div className="flex items-center gap-2">
+            {/* Language toggle: the same page in English or Hindi */}
+            <div className="lang-toggle" role="group" aria-label="Language / भाषा">
+              <Link href={base} hrefLang="en" lang="en" aria-current={lang === "en" ? "true" : undefined} aria-label="English">
+                EN
+              </Link>
+              <Link href={lp("hi", base)} hrefLang="hi" lang="hi" aria-current={lang === "hi" ? "true" : undefined} aria-label="हिन्दी">
+                हिं
+              </Link>
+            </div>
             <Link
-              href="/contact"
+              href={lp(lang, "/contact")}
               className="btn btn-primary hidden sm:inline-flex"
             >
-              Join SITEO
+              {t("Join SITEO", "SITEO से जुड़ें")}
             </Link>
             <button
               type="button"
               className="relative flex size-12 items-center justify-center rounded-lg hover:bg-surface lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? t("Close menu", "मेनू बंद करें") : t("Open menu", "मेनू खोलें")}
               onClick={() => setOpen((v) => !v)}
             >
               <span className="relative block h-3.5 w-5">
@@ -128,7 +146,7 @@ export function Nav() {
         )}
       >
         <nav
-          aria-label="Mobile"
+          aria-label={t("Mobile", "मोबाइल")}
           className="wrap flex h-full flex-col pb-8 pt-6"
         >
           <ul className="flex flex-col">
@@ -147,22 +165,22 @@ export function Nav() {
                 }}
               >
                 <Link
-                  href={item.href}
+                  href={lp(lang, item.href)}
                   className="t-h3 flex min-h-[60px] items-center"
                   onClick={() => setOpen(false)}
-                  aria-current={pathname === item.href ? "page" : undefined}
+                  aria-current={base === item.href ? "page" : undefined}
                 >
-                  {item.label}
+                  {label(item.href, item.label)}
                 </Link>
               </li>
             ))}
           </ul>
           <Link
-            href="/contact"
+            href={lp(lang, "/contact")}
             className="btn btn-primary mt-auto w-full"
             onClick={() => setOpen(false)}
           >
-            Join SITEO
+            {t("Join SITEO", "SITEO से जुड़ें")}
           </Link>
         </nav>
       </div>

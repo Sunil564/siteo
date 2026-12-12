@@ -5,6 +5,8 @@ export const SITE = {
   fullName: "Seervi International Trade & Education Organization",
   url: "https://siteo.in",
   tagline: "An initiative of the Seervi Samaj, for education, enterprise and community.",
+  fullNameHi: "सीरवी इंटरनेशनल ट्रेड एंड एजुकेशन ऑर्गनाइज़ेशन",
+  taglineHi: "सीरवी समाज की एक पहल: शिक्षा, उद्यम और समुदाय के लिए।",
   mottoHi: "एकता से शक्ति, शक्ति से समृद्धि",
   mottoEn: "From unity comes strength, and from strength, prosperity.",
   builtBy: "WYRD Designs",
@@ -32,6 +34,16 @@ export const NAV = [
   { href: "/events", label: "Events" },
   { href: "/news", label: "News" },
 ] as const;
+
+export const NAV_HI: Record<string, string> = {
+  "/": "होम",
+  "/about": "हमारे बारे में",
+  "/what-we-do": "हमारा काम",
+  "/expo-2026": "एक्सपो 2026",
+  "/events": "कार्यक्रम",
+  "/news": "समाचार",
+  "/contact": "संपर्क",
+};
 
 // Kutumb is reserved: flip to true when the family register goes live.
 export const FEATURES = { kutumb: false };

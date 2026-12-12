@@ -27,7 +27,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
 
 // Hide reveal targets before first paint, only when motion is allowed.
-const motionScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')}catch(e){}`;
+// Also set <html lang> for Hindi pages before paint, so the Devanagari font applies at once.
+const motionScript = `try{var d=document.documentElement;if(/^\\/hi(\\/|$)/.test(location.pathname))d.lang='hi';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('js-motion')}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -36,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
       </head>
       <body>
-        <a href="#main" className="skip">Skip to content</a>
+        <a href="#main" className="skip">Skip to content / सामग्री पर जाएँ</a>
         <Preloader />
         <Nav />
         <main id="main">{children}</main>

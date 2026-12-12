@@ -1,4 +1,4 @@
-import type { Tone } from "./photos";
+import type { PhotoId, Tone } from "./photos";
 
 // Source: SITEO Vision Document 2026-2031 and the SITEO / Seervi Capital deck
 // launched at Seervi Business Expo 2026. Rules: no money figures, structure is
@@ -129,7 +129,7 @@ export const VILLAGE = {
     { photo: "village-farm", name: "Organic farm" },
     { photo: "village-orchard", name: "Fruit orchard" },
     { photo: "village-walk", name: "Walking track and garden" },
-  ] as const,
+  ] as { photo: PhotoId; name: string }[],
 };
 
 export const LONG_TERM = [

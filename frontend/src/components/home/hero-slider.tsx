@@ -5,12 +5,13 @@ import clsx from "clsx";
 import { useCallback, useEffect, useState } from "react";
 import { Arrow } from "@/components/ui/bits";
 import { Photo } from "@/components/ui/photo";
+import { lp, type Lang } from "@/lib/i18n";
 
 const INTERVAL = 5500;
 
 const SLIDES = [
-  { id: "siteo", label: "SITEO", tone: "pink" },
-  { id: "expo", label: "Expo 2026", tone: "orange" },
+  { id: "siteo", label: "SITEO", labelHi: "SITEO", tone: "pink" },
+  { id: "expo", label: "Expo 2026", labelHi: "एक्सपो 2026", tone: "orange" },
 ] as const;
 
 // Slide 1 artwork: one full-bleed image (prompt in ART_PROMPTS.md, "hero-siteo").
@@ -23,7 +24,9 @@ const SITEO_ART = { desktop: "/art/hero-siteo-desktop.jpg", mobile: "/art/hero-s
  * 2. Seervi Business Expo 2026, with a bento grid of real photos.
  * Loops continuously (pauses only while the browser tab is hidden); no autoplay under reduced motion.
  */
-export function HeroSlider() {
+export function HeroSlider({ lang = "en" }: { lang?: Lang }) {
+  const t = (en: string, hi: string) => (lang === "hi" ? hi : en);
+  const label = (i: number) => (lang === "hi" ? SLIDES[i].labelHi : SLIDES[i].label);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
@@ -50,7 +53,7 @@ export function HeroSlider() {
     inert: i !== active,
     role: "group",
     "aria-roledescription": "slide",
-    "aria-label": `${i + 1} of ${count}: ${SLIDES[i].label}`,
+    "aria-label": `${i + 1} / ${count}: ${label(i)}`,
   });
   const hi = (i: number) => (i === 0 ? { "data-hero-item": "" } : {});
 
@@ -58,7 +61,7 @@ export function HeroSlider() {
     <section
       className="hero-slider"
       aria-roledescription="carousel"
-      aria-label="About SITEO"
+      aria-label={t("About SITEO", "SITEO के बारे में")}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") go(active + 1);
         if (e.key === "ArrowLeft") go(active - 1);
@@ -73,7 +76,10 @@ export function HeroSlider() {
               <source media="(min-width: 768px)" srcSet={SITEO_ART.desktop} />
               <img
                 src={SITEO_ART.mobile}
-                alt="A Seervi family across three generations at dusk, with a soft map of India glowing behind them"
+                alt={t(
+                  "A Seervi family across three generations at dusk, with a soft map of India glowing behind them",
+                  "शाम के समय तीन पीढ़ियों का एक सीरवी परिवार, पीछे आसमान में भारत का हल्का चमकता नक्शा",
+                )}
                 fetchPriority="high"
               />
             </picture>
@@ -83,24 +89,26 @@ export function HeroSlider() {
           <div className="hero-slide-copy">
             <p className="hero-slide-label" {...hi(0)}>
               <span className="tone-dot" />
-              Launched June 2026
+              {t("Launched June 2026", "जून 2026 में शुरू")}
             </p>
             <h1 className="t-hero mt-4" {...hi(0)}>
-              Education, trade and community for Seervi families everywhere
+              {t("Education, trade and community for Seervi families everywhere", "हर जगह के सीरवी परिवारों के लिए शिक्षा, व्यापार और समुदाय")}
             </h1>
             <p className="t-lead mt-5 max-w-[38rem] !text-ink" {...hi(0)}>
-              <span className="sm:hidden">SITEO is new. Its first programmes are being planned now.</span>
+              <span className="sm:hidden">{t("SITEO is new. Its first programmes are being planned now.", "SITEO नया है। इसके पहले कार्यक्रमों की योजना अभी बन रही है।")}</span>
               <span className="hidden sm:inline">
-                SITEO is the Seervi community&apos;s new organisation, launched at Seervi Business Expo 2026. Its first programmes are being
-                planned now: scholarships and skills for students, a business network, and care for elders.
+                {t(
+                  "SITEO is the Seervi community's new organisation, launched at Seervi Business Expo 2026. Its first programmes are being planned now: scholarships and skills for students, a business network, and care for elders.",
+                  "SITEO सीरवी समाज का नया संगठन है, जिसकी शुरुआत सीरवी बिज़नेस एक्सपो 2026 में हुई। इसके पहले कार्यक्रमों की योजना अभी बन रही है: विद्यार्थियों के लिए छात्रवृत्ति और कौशल, एक बिज़नेस नेटवर्क, और बुज़ुर्गों की देखभाल।",
+                )}
               </span>
             </p>
             <div className="mt-7 flex flex-wrap gap-3" {...hi(0)}>
-              <Link href="/contact" className="btn btn-primary">
-                Join SITEO <Arrow />
+              <Link href={lp(lang, "/contact")} className="btn btn-primary">
+                {t("Join SITEO", "SITEO से जुड़ें")} <Arrow />
               </Link>
-              <Link href="/what-we-do" className="btn btn-ghost !bg-white/85">
-                See what&apos;s planned
+              <Link href={lp(lang, "/what-we-do")} className="btn btn-ghost !bg-white/85">
+                {t("See what's planned", "योजनाएँ देखें")}
               </Link>
             </div>
           </div>
@@ -113,23 +121,29 @@ export function HeroSlider() {
           <div className="hero-slide-copy hero-expo-copy">
             <p className="hero-slide-label">
               <span className="tone-dot" />
-              Seervi Business Expo 2026
+              {t("Seervi Business Expo 2026", "सीरवी बिज़नेस एक्सपो 2026")}
             </p>
-            <h2 className="t-hero mt-4 !text-[clamp(2.2rem,4vw,5.25rem)]">Two days. 11,000+ visitors. 70+ exhibitors.</h2>
+            <h2 className="t-hero mt-4 !text-[clamp(2.2rem,4vw,5.25rem)]">
+              {t("Two days. 11,000+ visitors. 70+ exhibitors.", "दो दिन। 11,000+ आगंतुक। 70+ प्रदर्शक।")}
+            </h2>
             <p className="t-lead mt-5 max-w-[34rem] !text-ink">
-              <span className="sm:hidden">Tumkur, June 2026, under the banner of Seervi Samaj Mahasabha Karnataka.</span>
+              <span className="sm:hidden">
+                {t("Tumkur, June 2026, under the banner of Seervi Samaj Mahasabha Karnataka.", "तुमकुर, जून 2026, सीरवी समाज महासभा कर्नाटक के बैनर तले।")}
+              </span>
               <span className="hidden sm:inline">
-                27 and 28 June 2026 at Varin International Residential School, Tumkur, under the banner and with the support of Seervi Samaj
-                Mahasabha Karnataka. The expo brought the community together, and it is where SITEO began.
+                {t(
+                  "27 and 28 June 2026 at Varin International Residential School, Tumkur, under the banner and with the support of Seervi Samaj Mahasabha Karnataka. The expo brought the community together, and it is where SITEO began.",
+                  "27 और 28 जून 2026, वरिन इंटरनेशनल रेज़िडेंशियल स्कूल, तुमकुर में, सीरवी समाज महासभा कर्नाटक के बैनर तले और उनके सहयोग से। इस एक्सपो ने पूरे समाज को एक साथ लाया, और यहीं से SITEO की शुरुआत हुई।",
+                )}
               </span>
             </p>
             <div className="mt-7">
-              <Link href="/expo-2026" className="btn btn-primary">
-                See the expo highlights <Arrow />
+              <Link href={lp(lang, "/expo-2026")} className="btn btn-primary">
+                {t("See the expo highlights", "एक्सपो की झलकियाँ देखें")} <Arrow />
               </Link>
             </div>
           </div>
-          <div className="hero-bento" aria-label="Photos from the expo">
+          <div className="hero-bento" aria-label={t("Photos from the expo", "एक्सपो की तस्वीरें")}>
             <Photo id="expo-stage" className="hb-a" sizes="(min-width: 1024px) 35vw, 100vw" />
             <Photo id="hero-expo-crowd" className="hb-b" sizes="(min-width: 1024px) 15vw, 50vw" />
             <Photo id="expo-drone" className="hb-c" sizes="(min-width: 1024px) 18vw, 50vw" />
@@ -147,22 +161,22 @@ export function HeroSlider() {
               key={s.id}
               type="button"
               className={clsx("hero-tab", `tone-${s.tone}`)}
-              aria-label={`Show slide ${i + 1}: ${s.label}`}
+              aria-label={`${t("Show slide", "स्लाइड दिखाएँ")} ${i + 1}: ${label(i)}`}
               aria-current={i === active ? "true" : undefined}
               onClick={() => go(i)}
             >
               <span className="hero-tab-bar">
                 <span key={i === active ? `on-${active}` : "off"} className="hero-tab-fill" style={{ animationDuration: `${INTERVAL}ms` }} />
               </span>
-              <span className="hero-tab-text">{s.label}</span>
+              <span className="hero-tab-text">{label(i)}</span>
             </button>
           ))}
         </div>
         <div className="flex gap-2">
-          <button type="button" className="hero-arrow" aria-label="Previous slide" onClick={() => go(active - 1)}>
+          <button type="button" className="hero-arrow" aria-label={t("Previous slide", "पिछली स्लाइड")} onClick={() => go(active - 1)}>
             <Arrow className="rotate-180" />
           </button>
-          <button type="button" className="hero-arrow" aria-label="Next slide" onClick={() => go(active + 1)}>
+          <button type="button" className="hero-arrow" aria-label={t("Next slide", "अगली स्लाइड")} onClick={() => go(active + 1)}>
             <Arrow />
           </button>
         </div>

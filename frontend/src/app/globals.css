@@ -416,6 +416,22 @@ a:hover .frame img, .frame:hover img { transform: scale(1.025); }
 }
 .js-motion [data-decor]:not([data-revealed]) { opacity: 0; }
 
+/* ---------- Hindi pages: Devanagari type throughout ---------- */
+html[lang="hi"] body { font-family: var(--font-hi); }
+html[lang="hi"] .t-hero, html[lang="hi"] .t-h2, html[lang="hi"] .t-h3 { font-family: var(--font-hi); font-weight: 700; letter-spacing: 0; line-height: 1.22; }
+html[lang="hi"] .t-lead, html[lang="hi"] .t-body { line-height: 1.7; }
+html[lang="hi"] .btn { font-weight: 600; }
+
+/* ---------- Language toggle ---------- */
+.lang-toggle { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.lang-toggle a {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 2.6rem; min-height: 2.25rem; padding: 0 0.7rem;
+  border-radius: 999px; font-size: 0.9rem; font-weight: 600; color: var(--ink-2); transition: background-color 200ms, color 200ms;
+}
+.lang-toggle a[lang="hi"] { font-family: var(--font-hi); font-size: 1rem; }
+.lang-toggle a:hover { color: var(--ink); }
+.lang-toggle a[aria-current] { background: var(--ink); color: #fff; }
+
 /* ---------- Accordion ---------- */
 .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 420ms var(--ease-out); }
 .acc-panel.acc-open { grid-template-rows: 1fr; }
