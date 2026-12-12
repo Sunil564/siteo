@@ -154,6 +154,8 @@ export const EXPO = {
   hours: "9 AM to 6 PM",
   venue: "Varin International Residential School, Tumkur, Karnataka",
   organiser: "Seervi Samaj Mahasabha Karnataka",
+  // How the site credits the organisers wherever the expo and SITEO's start are told.
+  credit: "Held under the leadership of Seervi Samaj Mahasabha Karnataka, it is where SITEO was launched.",
   theme: "Connect, network, grow",
   stats: [
     { value: 11000, suffix: "+", label: "visitors", tone: "orange" as Tone },

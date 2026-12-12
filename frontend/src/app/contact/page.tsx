@@ -54,7 +54,7 @@ export default function ContactPage() {
                 </li>
               ))}
             </ul>
-            <p className="t-small mt-6">SITEO, Seervi Samaj Mahasabha, {CONTACT.region}.</p>
+            <p className="t-small mt-6">SITEO, {CONTACT.region}.</p>
           </div>
         </div>
       </section>

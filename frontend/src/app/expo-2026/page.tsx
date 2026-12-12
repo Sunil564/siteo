@@ -29,7 +29,7 @@ export default function ExpoPage() {
       <PageHero
         tone="orange"
         title="Seervi Business Expo 2026"
-        lead={`${EXPO.dates}, ${EXPO.hours}, at ${EXPO.venue}. Organised by ${EXPO.organiser}. A business-to-business expo that brought manufacturers, service providers and wholesalers from the community under one roof.`}
+        lead={`${EXPO.dates}, ${EXPO.hours}, at ${EXPO.venue}. A business-to-business expo that brought manufacturers, service providers and wholesalers from the community under one roof. ${EXPO.credit}`}
       >
         <Link href="/contact" className="btn btn-primary">Ask about the next expo <Arrow /></Link>
       </PageHero>

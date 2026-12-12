@@ -55,7 +55,7 @@ export function Footer() {
 
       <div className="border-t border-line">
         <div className="wrap flex flex-col gap-2 py-6 text-sm text-ink-3 md:flex-row md:items-center md:justify-between">
-          <p>Seervi Samaj Mahasabha, Karnataka. Education, prosperity, identity.</p>
+          <p>Education, enterprise and community, for Seervi families everywhere.</p>
           <p>
             © 2026 SITEO. Website by{" "}
             <a href={SITE.builtByUrl} target="_blank" rel="noopener" className="link font-semibold text-ink-2 hover:text-ink">

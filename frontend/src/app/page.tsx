@@ -66,7 +66,7 @@ export default function Home() {
               className="lg:col-span-7"
               tone="orange"
               title={<span id="expo-title">Seervi Business Expo 2026 in Tumkur</span>}
-              lead={`${EXPO.dates} at ${EXPO.venue.split(",")[0]}. Two days of stalls, deals and business sessions, and the day SITEO was launched.`}
+              lead={`${EXPO.dates} at ${EXPO.venue.split(",")[0]}. Two days of stalls, deals and business sessions. ${EXPO.credit}`}
             />
             <div className="lg:col-span-5 lg:justify-self-end" data-reveal>
               <Link href="/expo-2026" className="btn btn-primary">
