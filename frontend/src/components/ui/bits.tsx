@@ -3,24 +3,12 @@ import clsx from "clsx";
 import type { Tone } from "@/lib/photos";
 import { FIVE_WORDS } from "@/lib/content";
 import { getContent, lp, type Lang } from "@/lib/i18n";
-import { whatsappLink } from "@/lib/site";
 import { Decor } from "./decor";
 
 export function Arrow({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden className={clsx("btn-icon", className)}>
       <path d="M4 10h11m-4-4.5L15.5 10 11 14.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-export function WhatsAppIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden className={className}>
-      <path
-        fill="currentColor"
-        d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"
-      />
     </svg>
   );
 }
@@ -84,7 +72,7 @@ export function FiveWords({ size = "lg" }: { size?: "lg" | "sm" }) {
   );
 }
 
-/** Closing band: the four ways to take part, each opening WhatsApp with a message. */
+/** Closing band: the four ways to take part, each opening the enquiry form with that choice picked. */
 export function JoinBand({ lang = "en", soft = false }: { lang?: Lang; soft?: boolean }) {
   const { WAYS_TO_JOIN } = getContent(lang);
   const t = (en: string, hi: string) => (lang === "hi" ? hi : en);
@@ -99,8 +87,8 @@ export function JoinBand({ lang = "en", soft = false }: { lang?: Lang; soft?: bo
             </h2>
             <p className="t-lead mt-6" data-reveal>
               {t(
-                "Pick the one that fits you. Each button opens WhatsApp with a short message ready to send, and the team replies from there.",
-                "जो आपको ठीक लगे, वह चुनें। हर बटन व्हाट्सऐप में एक छोटा संदेश तैयार करके खोलता है, और टीम वहीं जवाब देती है।",
+                "Pick the one that fits you and fill in a short form. The team reads every enquiry and calls you back.",
+                "जो आपको ठीक लगे, वह चुनें और एक छोटा फ़ॉर्म भरें। टीम हर पूछताछ पढ़ती है और आपको कॉल करती है।",
               )}
             </p>
             <div className="mt-8 flex flex-wrap gap-3" data-reveal>
@@ -112,10 +100,8 @@ export function JoinBand({ lang = "en", soft = false }: { lang?: Lang; soft?: bo
           <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
             {WAYS_TO_JOIN.map((w) => (
               <li key={w.title} data-reveal>
-                <a
-                  href={whatsappLink(w.message)}
-                  target="_blank"
-                  rel="noopener"
+                <Link
+                  href={`${lp(lang, "/contact")}?interest=${w.interest}#enquiry`}
                   className={clsx("card group flex h-full flex-col p-6 md:p-7", `tone-${w.tone}`)}
                 >
                   <span className="block h-1.5 w-10 bg-[var(--tone)] transition-[width] duration-300 group-hover:w-16" />
@@ -124,9 +110,9 @@ export function JoinBand({ lang = "en", soft = false }: { lang?: Lang; soft?: bo
                   </span>
                   <span className="mt-3 text-ink-2">{w.text}</span>
                   <span className="mt-6 inline-flex items-center gap-2 pt-2 font-semibold text-[var(--tone-ink)]">
-                    <WhatsAppIcon className="size-[18px]" /> {t("Message on WhatsApp", "व्हाट्सऐप पर संदेश भेजें")}
+                    {t("Send an enquiry", "पूछताछ भेजें")} <Arrow />
                   </span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

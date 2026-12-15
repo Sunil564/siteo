@@ -40,6 +40,9 @@ export function Nav() {
 
   const isActive = (href: string) => base === href || base.startsWith(href + "/");
 
+  // The admin portal has its own plain header.
+  if (pathname.startsWith("/admin")) return null;
+
   return (
     <>
       <header

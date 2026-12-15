@@ -14,18 +14,14 @@ export const SITE = {
 };
 
 export const CONTACT = {
-  phoneDisplay: "+91 99000 83036",
-  phoneHref: "tel:+919900083036",
-  whatsappNumber: "919900083036",
-  email: "seervibusinessexpo@gmail.com",
-  instagram: "seervibusinessexpo",
-  instagramHref: "https://instagram.com/seervibusinessexpo",
+  // Calls only, no WhatsApp. Temporary number: change it here when the new one is ready.
+  phoneDisplay: "+91 87920 43182",
+  phoneHref: "tel:+918792043182",
+  email: "siteo@gmail.com",
+  instagram: "siteo.official.in",
+  instagramHref: "https://instagram.com/siteo.official.in",
   region: "Karnataka, India",
 };
-
-export function whatsappLink(message: string) {
-  return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
-}
 
 export const NAV = [
   { href: "/about", label: "About" },

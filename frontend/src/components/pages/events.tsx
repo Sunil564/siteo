@@ -1,7 +1,6 @@
 import Link from "next/link";
 import clsx from "clsx";
-import { Arrow, PageHero, WhatsAppIcon } from "@/components/ui/bits";
-import { whatsappLink } from "@/lib/site";
+import { Arrow, PageHero } from "@/components/ui/bits";
 import { getContent, lp, tr, type Lang } from "@/lib/i18n";
 
 export function EventsPage({ lang }: { lang: Lang }) {
@@ -20,18 +19,13 @@ export function EventsPage({ lang }: { lang: Lang }) {
         tone="teal"
         title={t("SITEO events", "SITEO के कार्यक्रम")}
         lead={t(
-          "New events are being planned for 2027. Online registration opens on this page soon. Until then, ask for updates on WhatsApp and you will hear first.",
-          "2027 के लिए नए कार्यक्रमों की योजना बन रही है। ऑनलाइन पंजीकरण जल्द ही इसी पेज पर शुरू होगा। तब तक व्हाट्सऐप पर अपडेट माँगें, आपको सबसे पहले जानकारी मिलेगी।",
+          "New events are being planned for 2027. Online registration opens on this page soon. Until then, leave your details and you will hear first.",
+          "2027 के लिए नए कार्यक्रमों की योजना बन रही है। ऑनलाइन पंजीकरण जल्द ही इसी पेज पर शुरू होगा। तब तक अपनी जानकारी छोड़ दें, आपको सबसे पहले खबर मिलेगी।",
         )}
       >
-        <a
-          href={whatsappLink(t("Namaste, please send me updates about upcoming SITEO events.", "नमस्ते, कृपया मुझे SITEO के आने वाले कार्यक्रमों की जानकारी भेजें।"))}
-          className="btn btn-wa"
-          target="_blank"
-          rel="noopener"
-        >
-          <WhatsAppIcon /> {t("Get event updates", "कार्यक्रमों की जानकारी पाएँ")}
-        </a>
+        <Link href={`${lp(lang, "/contact")}?interest=events#enquiry`} className="btn btn-primary">
+          {t("Get event updates", "कार्यक्रमों की जानकारी पाएँ")} <Arrow />
+        </Link>
       </PageHero>
 
       <section className="pb-24 md:pb-32" aria-labelledby="kinds-title">

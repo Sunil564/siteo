@@ -1,3 +1,4 @@
+import type { InterestKey } from "./enquiry";
 import type { PhotoId, Tone } from "./photos";
 
 // Source: SITEO Vision Document 2026-2031 and the SITEO / Seervi Capital deck
@@ -141,11 +142,11 @@ export const LONG_TERM = [
   "Global Seervi Business Network",
 ];
 
-export const WAYS_TO_JOIN: { title: string; tone: Tone; text: string; message: string }[] = [
-  { title: "Member", tone: "pink", text: "Be part of SITEO and hear first about events, scholarships and the expo.", message: "Namaste, I would like to become a SITEO member." },
-  { title: "Mentor", tone: "blue", text: "Give an hour a month to a student or a young founder from the community.", message: "Namaste, I would like to mentor with SITEO." },
-  { title: "Investor", tone: "orange", text: "Back Seervi startups and growing businesses through the community network.", message: "Namaste, I am interested in supporting SITEO as an investor." },
-  { title: "Volunteer", tone: "teal", text: "Help run events, camps and the next expo in your town.", message: "Namaste, I would like to volunteer with SITEO." },
+export const WAYS_TO_JOIN: { title: string; tone: Tone; text: string; interest: InterestKey }[] = [
+  { title: "Member", tone: "pink", text: "Be part of SITEO and hear first about events, scholarships and the expo.", interest: "member" },
+  { title: "Mentor", tone: "blue", text: "Give an hour a month to a student or a young founder from the community.", interest: "mentor" },
+  { title: "Investor", tone: "orange", text: "Back Seervi startups and growing businesses through the community network.", interest: "investor" },
+  { title: "Volunteer", tone: "teal", text: "Help run events, camps and the next expo in your town.", interest: "volunteer" },
 ];
 
 export const EXPO = {
@@ -192,7 +193,7 @@ export const POSTS: Post[] = [
     body: [
       "SITEO now has its own home on the web at siteo.in. It explains what SITEO is, what it is working on and how you can take part.",
       "Over the coming months the site will add event registration and SITEO Kutumb, a digital family register for the Seervi community.",
-      "Until then, the quickest way to reach the team is WhatsApp. Write to us and we will get back to you.",
+      "Until then, send the team an enquiry from the contact page and they will call you back.",
     ],
   },
   {

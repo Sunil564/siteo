@@ -1,14 +1,13 @@
 import clsx from "clsx";
 import { JoinBand, PageHero } from "@/components/ui/bits";
 import { EnquiryForm } from "@/components/contact/enquiry-form";
-import { CONTACT, whatsappLink } from "@/lib/site";
+import { CONTACT } from "@/lib/site";
 import { tr, type Lang } from "@/lib/i18n";
 
 export function ContactPage({ lang }: { lang: Lang }) {
   const t = tr(lang);
   const channels = [
-    { label: t("WhatsApp", "व्हाट्सऐप"), value: CONTACT.phoneDisplay, href: whatsappLink(t("Namaste SITEO team,", "नमस्ते SITEO टीम,")), tone: "teal", external: true },
-    { label: t("Phone", "फ़ोन"), value: CONTACT.phoneDisplay, href: CONTACT.phoneHref, tone: "blue", external: false },
+    { label: t("Phone (calls only)", "फ़ोन (केवल कॉल)"), value: CONTACT.phoneDisplay, href: CONTACT.phoneHref, tone: "blue", external: false },
     { label: t("Email", "ईमेल"), value: CONTACT.email, href: `mailto:${CONTACT.email}`, tone: "pink", external: false },
     { label: t("Instagram", "इंस्टाग्राम"), value: `@${CONTACT.instagram}`, href: CONTACT.instagramHref, tone: "orange", external: true },
   ] as const;
@@ -19,12 +18,12 @@ export function ContactPage({ lang }: { lang: Lang }) {
         tone="teal"
         title={t("Join SITEO or talk to the team", "SITEO से जुड़ें या टीम से बात करें")}
         lead={t(
-          "Tell us who you are and how you would like to take part. The team answers on WhatsApp, usually within a few days.",
-          "हमें बताएँ कि आप कौन हैं और कैसे जुड़ना चाहते हैं। टीम व्हाट्सऐप पर, आमतौर पर कुछ ही दिनों में जवाब देती है।",
+          "Tell us who you are and how you would like to take part. The team reads every enquiry and calls you back, usually within a few days.",
+          "हमें बताएँ कि आप कौन हैं और कैसे जुड़ना चाहते हैं। टीम हर पूछताछ पढ़ती है और आमतौर पर कुछ ही दिनों में आपको कॉल करती है।",
         )}
       />
 
-      <section className="pb-24 md:pb-32" aria-label={t("Enquiry", "पूछताछ")}>
+      <section id="enquiry" className="scroll-mt-[calc(var(--header-h)+1rem)] pb-24 md:pb-32" aria-label={t("Enquiry", "पूछताछ")}>
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <div className="card p-6 md:p-10">

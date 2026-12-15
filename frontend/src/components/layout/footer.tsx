@@ -1,15 +1,19 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { SiteoLogo } from "@/components/brand/logo";
 import { Decor } from "@/components/ui/decor";
-import { CONTACT, NAV, NAV_HI, SITE, whatsappLink } from "@/lib/site";
+import { CONTACT, NAV, NAV_HI, SITE } from "@/lib/site";
 import { lp } from "@/lib/i18n";
 import { useLang } from "@/lib/use-lang";
 
 export function Footer() {
   const lang = useLang();
+  const pathname = usePathname() || "/";
   const t = (en: string, hi: string) => (lang === "hi" ? hi : en);
+  if (pathname.startsWith("/admin")) return null;
+
   return (
     <footer className="bg-white">
       <div className="wrap grid gap-12 border-t border-line py-16 md:grid-cols-12 md:py-20">
@@ -35,11 +39,6 @@ export function Footer() {
         <div className="md:col-span-4">
           <h2 className="text-sm font-semibold text-ink-3">{t("Get in touch", "संपर्क करें")}</h2>
           <ul className="mt-4 grid gap-1 text-ink-2">
-            <li>
-              <a href={whatsappLink(t("Namaste SITEO team,", "नमस्ते SITEO टीम,"))} className="link inline-flex min-h-[40px] items-center font-medium" target="_blank" rel="noopener">
-                {t("WhatsApp", "व्हाट्सऐप")} {CONTACT.phoneDisplay}
-              </a>
-            </li>
             <li>
               <a href={CONTACT.phoneHref} className="link inline-flex min-h-[40px] items-center font-medium">
                 {t("Call", "कॉल करें")} {CONTACT.phoneDisplay}
