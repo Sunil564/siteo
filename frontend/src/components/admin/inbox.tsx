@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
 import { SiteoLogo } from "@/components/brand/logo";
@@ -29,18 +29,31 @@ export function AdminInbox({ initial, error }: { initial: Enquiry[]; error: stri
     return !q || [e.name, e.phone, e.town, e.email, e.message, e.note].some((v) => v?.toLowerCase().includes(q));
   });
 
-  async function save(id: string, patch: { status?: Status; note?: string }) {
-    const before = items;
-    setItems((all) => all.map((e) => (e.id === id ? { ...e, ...patch } : e)));
-    setSaving(id);
+  // Saves run one after another, and each sends the whole status + note, so a note
+  // typed just before a status change is never overwritten by it.
+  const queue = useRef<Promise<void>>(Promise.resolve());
+  const latest = useRef(new Map<string, { status: Status; note: string }>());
+
+  function save(id: string, patch: { status?: Status; note?: string }) {
+    const current = items.find((e) => e.id === id);
+    if (!current) return;
+    const base = latest.current.get(id) ?? { status: current.status, note: current.note };
+    const next = { ...base, ...patch };
+    latest.current.set(id, next);
+    setItems((all) => all.map((e) => (e.id === id ? { ...e, ...next } : e)));
     setFailed(null);
-    const res = await fetch(`/api/admin/enquiries/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch) });
-    setSaving(null);
-    if (res.status === 401) return router.refresh();
-    if (!res.ok) {
-      setItems(before);
-      setFailed(id);
-    }
+    queue.current = queue.current.then(async () => {
+      setSaving(id);
+      try {
+        const res = await fetch(`/api/admin/enquiries/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next) });
+        if (res.status === 401) return router.refresh();
+        if (!res.ok) throw new Error(String(res.status));
+      } catch {
+        setFailed(id);
+      } finally {
+        setSaving(null);
+      }
+    });
   }
 
   async function logout() {
