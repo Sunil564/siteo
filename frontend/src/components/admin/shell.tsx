@@ -68,7 +68,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
       </aside>
-      <main className="min-w-0 px-4 py-6 md:px-8 md:py-8">{children}</main>
+      <div className="min-w-0 px-4 py-6 md:px-8 md:py-8">{children}</div>
     </div>
   );
 }

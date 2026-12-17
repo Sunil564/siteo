@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CONTACT } from "@/lib/site";
-import { cleanPhone, INTEREST_KEYS, INTERESTS, type InterestKey } from "@/lib/enquiry";
+import { cleanPhone, EMAIL_RE, INTEREST_KEYS, INTERESTS, type InterestKey } from "@/lib/enquiry";
 import type { Lang } from "@/lib/i18n";
 
 /**
@@ -14,12 +14,12 @@ export function EnquiryForm({ lang = "en" }: { lang?: Lang }) {
   const t = (en: string, hi: string) => (lang === "hi" ? hi : en);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [interest, setInterest] = useState<InterestKey>("member");
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "failed" | "limited">("idle");
   const [sentTo, setSentTo] = useState("");
 
   useEffect(() => {
     const k = new URLSearchParams(window.location.search).get("interest");
-    if (k && k in INTERESTS) setInterest(k as InterestKey);
+    if (k && Object.hasOwn(INTERESTS, k)) setInterest(k as InterestKey);
   }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -35,7 +35,7 @@ export function EnquiryForm({ lang = "en" }: { lang?: Lang }) {
     if (!name) next.name = t("Enter your name so the team knows who is writing.", "अपना नाम लिखें, ताकि टीम जान सके कि कौन लिख रहा है।");
     if (!cleanPhone(phone)) next.phone = t("Enter a 10-digit mobile number the team can call.", "10 अंकों का मोबाइल नंबर लिखें, जिस पर टीम कॉल कर सके।");
     if (!town) next.town = t("Enter your town or city.", "अपना शहर या कस्बा लिखें।");
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = t("Check the email address, or leave it empty.", "ईमेल पता जाँचें, या इसे खाली छोड़ दें।");
+    if (email && !EMAIL_RE.test(email)) next.email = t("Check the email address, or leave it empty.", "ईमेल पता जाँचें, या इसे खाली छोड़ दें।");
     setErrors(next);
     if (Object.keys(next).length) return;
 
@@ -46,6 +46,7 @@ export function EnquiryForm({ lang = "en" }: { lang?: Lang }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, interest, lang }),
       });
+      if (res.status === 429) return setState("limited");
       if (!res.ok) throw new Error(String(res.status));
       setSentTo(phone);
       setState("sent");
@@ -122,7 +123,14 @@ export function EnquiryForm({ lang = "en" }: { lang?: Lang }) {
         <button type="submit" className="btn btn-primary" disabled={state === "sending"}>
           {state === "sending" ? t("Sending…", "भेजा जा रहा है…") : t("Send enquiry", "पूछताछ भेजें")}
         </button>
-        {state === "failed" ? (
+        {state === "limited" ? (
+          <p className="mt-3 text-sm text-[var(--pink-ink)]" role="alert">
+            {t(
+              `Several enquiries were just sent from this connection. Please wait 10 minutes, or call ${CONTACT.phoneDisplay}.`,
+              `इस कनेक्शन से अभी कई पूछताछ भेजी गई हैं। कृपया 10 मिनट रुकें, या ${CONTACT.phoneDisplay} पर कॉल करें।`,
+            )}
+          </p>
+        ) : state === "failed" ? (
           <p className="mt-3 text-sm text-[var(--pink-ink)]" role="alert">
             {t(
               `That did not go through. Please try again, or call ${CONTACT.phoneDisplay}.`,

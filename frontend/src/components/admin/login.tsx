@@ -17,6 +17,7 @@ export function AdminLogin({ configured }: { configured: boolean }) {
     const res = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password }) });
     setBusy(false);
     if (res.ok) router.refresh();
+    else if (res.status === 429) setError("Too many tries. Wait 15 minutes, then try again.");
     else setError(res.status === 503 ? "The admin password has not been set up yet." : "That password is not right.");
   }
 
@@ -24,8 +25,8 @@ export function AdminLogin({ configured }: { configured: boolean }) {
     <div className="grid min-h-[100svh] place-items-center bg-soft px-5">
       <form onSubmit={onSubmit} className="card w-full max-w-sm p-8">
         <SiteoLogo className="w-28" />
-        <h1 className="t-h3 mt-6">Enquiries</h1>
-        <p className="mt-2 text-ink-2">Sign in to see and manage enquiries from the website.</p>
+        <h1 className="t-h3 mt-6">SITEO admin</h1>
+        <p className="mt-2 text-ink-2">Sign in to manage enquiries and the expo.</p>
         {!configured && <p className="mt-4 text-sm text-[var(--pink-ink)]">The admin password has not been set up yet.</p>}
         <label className="mt-6 block font-medium">
           Password

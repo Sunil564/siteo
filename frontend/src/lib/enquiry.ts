@@ -35,7 +35,15 @@ export type Enquiry = {
   lang: "en" | "hi";
   status: Status;
   note: string;
+  /** Date to call them again, YYYY-MM-DD (India time). */
+  followUp?: string;
+  /** Every status change, oldest first. */
+  history?: { at: string; status: Status }[];
 };
+
+/** A plain address only: no spaces, quotes, angle brackets or ?&# that could smuggle extra mail headers. */
+export const EMAIL_RE = /^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/;
+export const isDate = (v: unknown): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
 
 /** Indian mobile or landline, with or without +91 / 0, spaces and dashes allowed. */
 export function cleanPhone(raw: string) {

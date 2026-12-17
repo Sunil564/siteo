@@ -1,7 +1,7 @@
 import "server-only";
 import { promises as fs } from "fs";
 import path from "path";
-import { get, list, put } from "@vercel/blob";
+import { del, get, list, put } from "@vercel/blob";
 import type { Enquiry, Status } from "@/lib/enquiry";
 
 /**
@@ -72,8 +72,8 @@ export async function listAll(): Promise<Enquiry[]> {
       cursor = page.hasMore ? page.cursor : undefined;
     } while (cursor);
     items = [];
-    for (let i = 0; i < paths.length; i += 16) {
-      const batch = await Promise.all(paths.slice(i, i + 16).map(readBlob));
+    for (let i = 0; i < paths.length; i += 32) {
+      const batch = await Promise.all(paths.slice(i, i + 32).map(readBlob));
       items.push(...batch.filter((x): x is Enquiry => !!x));
     }
   } else {
@@ -82,21 +82,49 @@ export async function listAll(): Promise<Enquiry[]> {
   return items.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
-export async function update(id: string, patch: { status?: Status; note?: string }): Promise<Enquiry | null> {
+export type Patch = { status?: Status; note?: string; followUp?: string };
+const VALID_ID = /^[a-z0-9-]{6,40}$/;
+
+function apply(current: Enquiry, patch: Patch, now: string): Enquiry {
+  const next: Enquiry = { ...current, ...patch, updatedAt: now };
+  if (patch.followUp === "") delete next.followUp;
+  if (patch.status && patch.status !== current.status) {
+    const history = current.history?.length ? current.history : [{ at: current.createdAt, status: current.status }];
+    next.history = [...history, { at: now, status: patch.status }].slice(-50);
+  }
+  return next;
+}
+
+export async function update(id: string, patch: Patch): Promise<Enquiry | null> {
   assertStorage();
-  if (!/^[a-z0-9-]{6,40}$/.test(id)) return null;
+  if (!VALID_ID.test(id)) return null;
   const now = new Date().toISOString();
   if (blobOn()) {
     const current = await readBlob(`${PREFIX}${id}.json`);
     if (!current) return null;
-    const next = { ...current, ...patch, updatedAt: now };
+    const next = apply(current, patch, now);
     await writeBlob(next);
     return next;
   }
   const all = await readLocal();
   const i = all.findIndex((e) => e.id === id);
   if (i < 0) return null;
-  all[i] = { ...all[i], ...patch, updatedAt: now };
+  all[i] = apply(all[i], patch, now);
   await writeLocal(all);
   return all[i];
+}
+
+/** Permanently deletes enquiries (for spam and test entries). Returns how many were removed. */
+export async function remove(ids: string[]): Promise<number> {
+  assertStorage();
+  const valid = [...new Set(ids)].filter((id) => VALID_ID.test(id));
+  if (!valid.length) return 0;
+  if (blobOn()) {
+    await del(valid.map((id) => `${PREFIX}${id}.json`));
+    return valid.length;
+  }
+  const all = await readLocal();
+  const keep = all.filter((e) => !valid.includes(e.id));
+  await writeLocal(keep);
+  return all.length - keep.length;
 }

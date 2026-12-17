@@ -4,17 +4,18 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
 import { INTEREST_KEYS, INTERESTS, STATUS_KEYS, STATUSES, type Enquiry, type InterestKey, type Status } from "@/lib/enquiry";
-import { EnquiryDetail } from "./enquiry-detail";
-import { StatusBadge, phoneHref, prettyPhone, shortWhen, fullWhen } from "./enquiry-bits";
+import { EnquiryDetail, type Patch } from "./enquiry-detail";
+import { StatusBadge, followUpLabel, fullWhen, isDue, phoneHref, prettyPhone, shortWhen, suspectReason } from "./enquiry-bits";
 
 const PAGE = 25;
-type Sort = "newest" | "oldest" | "name";
-type Patch = { status?: Status; note?: string };
+const SEEN_KEY = "siteo-admin-last-seen";
+type Sort = "newest" | "oldest" | "name" | "followup";
+type View = Status | "all" | "due" | "suspect";
 
 export function AdminInbox({ initial, error }: { initial: Enquiry[]; error: string }) {
   const router = useRouter();
   const [items, setItems] = useState(initial);
-  const [filter, setFilter] = useState<Status | "all">("all");
+  const [view, setView] = useState<View>("all");
   const [interest, setInterest] = useState<InterestKey | "any">("any");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("newest");
@@ -22,61 +23,88 @@ export function AdminInbox({ initial, error }: { initial: Enquiry[]; error: stri
   const [openId, setOpenId] = useState<string | null>(null);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [saving, setSaving] = useState(0);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState("");
+  const [confirmBulkDelete, setConfirmBulkDelete] = useState(false);
+  const [lastSeen, setLastSeen] = useState<string | null>(null);
 
   // A refresh from the server replaces the list.
   useEffect(() => setItems(initial), [initial]);
 
+  // "New since your last visit": remember when this browser last opened the inbox.
+  useEffect(() => {
+    setLastSeen(localStorage.getItem(SEEN_KEY));
+    const mark = () => localStorage.setItem(SEEN_KEY, new Date().toISOString());
+    window.addEventListener("pagehide", mark);
+    return () => {
+      mark();
+      window.removeEventListener("pagehide", mark);
+    };
+  }, []);
+
+  // Pull new enquiries every 2 minutes while the tab is open and nothing is being edited.
+  const busy = saving > 0 || openId !== null || picked.size > 0;
+  useEffect(() => {
+    if (busy) return;
+    const t = setInterval(() => document.visibilityState === "visible" && router.refresh(), 120_000);
+    return () => clearInterval(t);
+  }, [busy, router]);
+
+  const suspects = useMemo(() => new Map(items.map((e) => [e.id, suspectReason(e)])), [items]);
+  const byPhone = useMemo(() => {
+    const m = new Map<string, Enquiry[]>();
+    for (const e of items) m.set(e.phone, [...(m.get(e.phone) ?? []), e]);
+    return m;
+  }, [items]);
+
   const counts = useMemo(() => {
-    const c = { all: items.length } as Record<Status | "all", number>;
+    const c = { all: items.length, due: items.filter(isDue).length, suspect: items.filter((e) => suspects.get(e.id)).length } as Record<View, number>;
     for (const s of STATUS_KEYS) c[s] = items.filter((e) => e.status === s).length;
     return c;
-  }, [items]);
+  }, [items, suspects]);
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     const digits = q.replace(/\D/g, "");
     const list = items.filter((e) => {
-      if (filter !== "all" && e.status !== filter) return false;
+      if (view === "due" && !isDue(e)) return false;
+      if (view === "suspect" && !suspects.get(e.id)) return false;
+      if (STATUS_KEYS.includes(view as Status) && e.status !== view) return false;
       if (interest !== "any" && e.interest !== interest) return false;
       if (!q) return true;
       if (digits.length >= 3 && e.phone.replace(/\D/g, "").includes(digits)) return true;
       return [e.name, e.town, e.email, e.message, e.note].some((v) => v?.toLowerCase().includes(q));
     });
-    return list.sort((a, b) =>
-      sort === "name" ? a.name.localeCompare(b.name) : sort === "oldest" ? a.createdAt.localeCompare(b.createdAt) : b.createdAt.localeCompare(a.createdAt),
-    );
-  }, [items, filter, interest, query, sort]);
+    return list.sort((a, b) => {
+      if (sort === "name") return a.name.localeCompare(b.name);
+      if (sort === "oldest") return a.createdAt.localeCompare(b.createdAt);
+      if (sort === "followup") return (a.followUp ?? "9999").localeCompare(b.followUp ?? "9999") || b.createdAt.localeCompare(a.createdAt);
+      return b.createdAt.localeCompare(a.createdAt);
+    });
+  }, [items, view, interest, query, sort, suspects]);
 
   const pages = Math.max(1, Math.ceil(shown.length / PAGE));
   const current = Math.min(page, pages - 1);
   const rows = shown.slice(current * PAGE, current * PAGE + PAGE);
-  useEffect(() => setPage(0), [filter, interest, query, sort]);
+  useEffect(() => setPage(0), [view, interest, query, sort]);
 
-  // Saves run one after another and each sends the whole status + note,
+  // Saves run one after another and each sends the whole status + note + follow-up,
   // so a note typed just before a status change is never lost.
   const queue = useRef<Promise<void>>(Promise.resolve());
-  const latest = useRef(new Map<string, { status: Status; note: string }>());
+  const latest = useRef(new Map<string, { status: Status; note: string; followUp: string }>());
   const itemsRef = useRef(items);
   itemsRef.current = items;
 
-  const save = useCallback(
-    (id: string, patch: Patch) => {
-      const e = itemsRef.current.find((x) => x.id === id);
-      if (!e) return;
-      const next = { ...(latest.current.get(id) ?? { status: e.status, note: e.note }), ...patch };
-      latest.current.set(id, next);
-      const stamp = new Date().toISOString();
-      setItems((all) => all.map((x) => (x.id === id ? { ...x, ...next, updatedAt: stamp } : x)));
-      setFailed(false);
+  const run = useCallback(
+    (task: () => Promise<Response>, onFail: string) => {
       setSaving((n) => n + 1);
+      setFailed("");
       queue.current = queue.current.then(async () => {
         try {
-          const res = await fetch(`/api/admin/enquiries/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next) });
+          const res = await task();
           if (res.status === 401) return router.refresh();
           if (!res.ok) throw new Error(String(res.status));
         } catch {
-          setFailed(true);
+          setFailed(onFail);
         } finally {
           setSaving((n) => n - 1);
         }
@@ -84,6 +112,39 @@ export function AdminInbox({ initial, error }: { initial: Enquiry[]; error: stri
     },
     [router],
   );
+
+  const save = useCallback(
+    (id: string, patch: Patch) => {
+      const e = itemsRef.current.find((x) => x.id === id);
+      if (!e) return;
+      const next = { ...(latest.current.get(id) ?? { status: e.status, note: e.note, followUp: e.followUp ?? "" }), ...patch };
+      latest.current.set(id, next);
+      const stamp = new Date().toISOString();
+      setItems((all) =>
+        all.map((x) => {
+          if (x.id !== id) return x;
+          const history = patch.status && patch.status !== x.status ? [...(x.history?.length ? x.history : [{ at: x.createdAt, status: x.status }]), { at: stamp, status: patch.status }] : x.history;
+          return { ...x, ...next, followUp: next.followUp || undefined, history, updatedAt: stamp };
+        }),
+      );
+      run(
+        () => fetch(`/api/admin/enquiries/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next) }),
+        "A change did not save. Refresh and try again.",
+      );
+    },
+    [run],
+  );
+
+  function removeIds(ids: string[]) {
+    if (!ids.length) return;
+    setItems((all) => all.filter((e) => !ids.includes(e.id)));
+    setPicked(new Set());
+    setOpenId((o) => (o && ids.includes(o) ? null : o));
+    run(
+      () => fetch("/api/admin/enquiries/bulk-delete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids }) }),
+      "Deleting did not work. Refresh to see what is still there.",
+    );
+  }
 
   function bulk(status: Status) {
     for (const id of picked) save(id, { status });
@@ -107,9 +168,22 @@ export function AdminInbox({ initial, error }: { initial: Enquiry[]; error: stri
       return n;
     });
   }
+  function pickAllSuspects() {
+    setPicked(new Set(items.filter((e) => suspects.get(e.id)).map((e) => e.id)));
+  }
+  useEffect(() => setConfirmBulkDelete(false), [picked]);
 
   const openIndex = openId ? shown.findIndex((e) => e.id === openId) : -1;
   const open = openIndex >= 0 ? shown[openIndex] : openId ? items.find((e) => e.id === openId) : undefined;
+  const isFresh = (e: Enquiry) => !!lastSeen && e.createdAt > lastSeen;
+  const repeats = (e: Enquiry) => (byPhone.get(e.phone)?.length ?? 1) - 1;
+
+  const tabs: { key: View; label: string; tone?: string }[] = [
+    { key: "all", label: "All" },
+    ...STATUS_KEYS.map((s) => ({ key: s as View, label: STATUSES[s].label, tone: STATUSES[s].tone })),
+    { key: "due", label: "Call back due", tone: "pink" },
+    ...(counts.suspect ? [{ key: "suspect" as View, label: "Suspicious", tone: "pink" }] : []),
+  ];
 
   return (
     <div>
@@ -117,12 +191,14 @@ export function AdminInbox({ initial, error }: { initial: Enquiry[]; error: stri
         <div>
           <h1 className="t-h3">Enquiries</h1>
           <p className="mt-1 text-ink-2">
-            From the contact form on siteo.in. {counts.new > 0 ? <strong className="text-ink">{counts.new} waiting for a call.</strong> : "Everyone has been called."}
+            From the contact form on siteo.in.{" "}
+            {counts.new > 0 ? <strong className="text-ink">{counts.new} waiting for a first call.</strong> : "Everyone has had a first call."}
+            {counts.due > 0 && <strong className="text-[var(--pink-ink)]"> {counts.due} call-backs due.</strong>}
           </p>
         </div>
         <div className="flex items-center gap-2">
           <span className="text-sm text-ink-3" aria-live="polite">
-            {saving > 0 ? "Saving…" : failed ? <span className="text-[var(--pink-ink)]">A change did not save. Try again.</span> : ""}
+            {saving > 0 ? "Saving…" : failed ? <span className="text-[var(--pink-ink)]">{failed}</span> : ""}
           </span>
           <button type="button" className="btn btn-ghost min-h-10 px-4 text-sm" onClick={() => router.refresh()}>
             Refresh
@@ -135,23 +211,34 @@ export function AdminInbox({ initial, error }: { initial: Enquiry[]; error: stri
 
       {error && <p className="card mt-6 border-[var(--pink)] p-5 text-[var(--pink-ink)]">{error}</p>}
 
-      {/* Status tabs */}
-      <div role="tablist" aria-label="Filter by status" className="mt-6 flex gap-1 overflow-x-auto overflow-y-hidden border-b [scrollbar-width:none] border-line">
-        {(["all", ...STATUS_KEYS] as const).map((s) => (
+      {counts.suspect > 0 && view !== "suspect" && (
+        <div className="mt-5 flex flex-wrap items-center gap-3 rounded-[var(--radius-sm)] border border-[var(--pink)] bg-[var(--pink-50)] px-4 py-3 text-sm text-[var(--pink-ink)]">
+          <span>
+            <strong>{counts.suspect} entries look like tests or hacking attempts.</strong> They were stored as plain text and did no harm.
+          </span>
+          <button type="button" onClick={() => setView("suspect")} className="ml-auto min-h-9 rounded-full bg-white px-3 font-semibold ring-1 ring-[var(--pink)]">
+            Review them
+          </button>
+        </div>
+      )}
+
+      {/* Views */}
+      <div role="tablist" aria-label="Filter enquiries" className="mt-6 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-line [scrollbar-width:none]">
+        {tabs.map((t) => (
           <button
-            key={s}
+            key={t.key}
             type="button"
             role="tab"
-            aria-selected={filter === s}
-            onClick={() => setFilter(s)}
+            aria-selected={view === t.key}
+            onClick={() => setView(t.key)}
             className={clsx(
               "-mb-px flex min-h-11 shrink-0 items-center gap-2 border-b-2 px-3 text-sm font-semibold",
-              filter === s ? "border-ink text-ink" : "border-transparent text-ink-3 hover:text-ink",
+              view === t.key ? "border-ink text-ink" : "border-transparent text-ink-3 hover:text-ink",
             )}
           >
-            {s !== "all" && <span className={clsx("tone-dot", `tone-${STATUSES[s].tone}`)} />}
-            {s === "all" ? "All" : STATUSES[s].label}
-            <span className={clsx("rounded-full px-2 text-xs", filter === s ? "bg-ink text-white" : "bg-surface-2 text-ink-2")}>{counts[s]}</span>
+            {t.tone && <span className={clsx("tone-dot", `tone-${t.tone}`)} />}
+            {t.label}
+            <span className={clsx("rounded-full px-2 text-xs", view === t.key ? "bg-ink text-white" : "bg-surface-2 text-ink-2")}>{counts[t.key]}</span>
           </button>
         ))}
       </div>
@@ -187,8 +274,14 @@ export function AdminInbox({ initial, error }: { initial: Enquiry[]; error: stri
         >
           <option value="newest">Newest first</option>
           <option value="oldest">Oldest first</option>
+          <option value="followup">Call-back date</option>
           <option value="name">Name A–Z</option>
         </select>
+        {view === "suspect" && (
+          <button type="button" onClick={pickAllSuspects} className="btn btn-ghost min-h-11 px-4 text-sm">
+            Select all {counts.suspect}
+          </button>
+        )}
         <span className="ml-auto hidden text-sm text-ink-3 sm:block">
           {shown.length} {shown.length === 1 ? "enquiry" : "enquiries"}
         </span>
@@ -196,14 +289,31 @@ export function AdminInbox({ initial, error }: { initial: Enquiry[]; error: stri
 
       {/* Bulk bar */}
       {picked.size > 0 && (
-        <div className="mt-4 flex flex-wrap items-center gap-2 rounded-[var(--radius-sm)] bg-ink px-4 py-2 text-white">
+        <div className="sticky top-2 z-20 mt-4 flex flex-wrap items-center gap-2 rounded-[var(--radius-sm)] bg-ink px-4 py-2 text-white shadow-lg">
           <span className="text-sm font-semibold">{picked.size} selected</span>
-          <span className="text-sm opacity-70">Mark as</span>
-          {STATUS_KEYS.map((s) => (
-            <button key={s} type="button" onClick={() => bulk(s)} className="min-h-9 rounded-full bg-white/10 px-3 text-sm font-semibold hover:bg-white/20">
-              {STATUSES[s].label}
-            </button>
-          ))}
+          {confirmBulkDelete ? (
+            <>
+              <span className="text-sm">Delete {picked.size} for good? This cannot be undone.</span>
+              <button type="button" onClick={() => removeIds([...picked])} className="min-h-9 rounded-full bg-[var(--pink)] px-3 text-sm font-semibold text-white">
+                Delete for good
+              </button>
+              <button type="button" onClick={() => setConfirmBulkDelete(false)} className="min-h-9 rounded-full bg-white/10 px-3 text-sm font-semibold">
+                Keep them
+              </button>
+            </>
+          ) : (
+            <>
+              <span className="text-sm opacity-70">Mark as</span>
+              {STATUS_KEYS.map((s) => (
+                <button key={s} type="button" onClick={() => bulk(s)} className="min-h-9 rounded-full bg-white/10 px-3 text-sm font-semibold hover:bg-white/20">
+                  {STATUSES[s].label}
+                </button>
+              ))}
+              <button type="button" onClick={() => setConfirmBulkDelete(true)} className="min-h-9 rounded-full bg-white/10 px-3 text-sm font-semibold text-[#ffb3c7] hover:bg-white/20">
+                Delete…
+              </button>
+            </>
+          )}
           <button type="button" onClick={() => setPicked(new Set())} className="ml-auto min-h-9 px-2 text-sm underline-offset-2 hover:underline">
             Clear
           </button>
@@ -212,7 +322,11 @@ export function AdminInbox({ initial, error }: { initial: Enquiry[]; error: stri
 
       {shown.length === 0 ? (
         <div className="card mt-4 p-10 text-center text-ink-2">
-          {items.length === 0 ? "No enquiries yet. They appear here as soon as someone sends the form on the website." : "No enquiries match this filter."}
+          {items.length === 0
+            ? "No enquiries yet. They appear here as soon as someone sends the form on the website."
+            : view === "due"
+              ? "No call-backs due. Set a call-back date inside an enquiry and it shows up here on the day."
+              : "No enquiries match this filter."}
         </div>
       ) : (
         <>
@@ -226,7 +340,7 @@ export function AdminInbox({ initial, error }: { initial: Enquiry[]; error: stri
                 <col className="w-[9.5rem]" />
                 <col className="w-[10rem]" />
                 <col className="hidden xl:table-column" />
-                <col className="w-[8rem]" />
+                <col className="w-[9rem]" />
               </colgroup>
               <thead className="border-b border-line bg-surface text-xs font-semibold uppercase tracking-wide text-ink-3">
                 <tr>
@@ -242,63 +356,87 @@ export function AdminInbox({ initial, error }: { initial: Enquiry[]; error: stri
                 </tr>
               </thead>
               <tbody>
-                {rows.map((e) => (
-                  <tr
-                    key={e.id}
-                    onClick={() => setOpenId(e.id)}
-                    className={clsx(
-                      "cursor-pointer border-b border-line last:border-0 hover:bg-surface",
-                      openId === e.id && "bg-[var(--blue-50)] hover:bg-[var(--blue-50)]",
-                      e.status === "new" && "font-semibold",
-                    )}
-                  >
-                    <td className="px-3 py-3" onClick={(ev) => ev.stopPropagation()}>
-                      <input type="checkbox" checked={picked.has(e.id)} onChange={() => toggle(e.id)} aria-label={`Select ${e.name}`} className="size-4 accent-[var(--ink)]" />
-                    </td>
-                    <td className="whitespace-nowrap px-3 py-3 text-ink-2" title={fullWhen(e.createdAt)}>
-                      {shortWhen(e.createdAt)}
-                    </td>
-                    <td className="truncate px-3 py-3">
-                      <button type="button" className="text-left text-ink hover:underline" onClick={() => setOpenId(e.id)}>
-                        {e.name}
-                      </button>
-                      <span className="block truncate text-xs font-normal text-ink-3">
-                        {e.town}
-                        {e.lang === "hi" && " · Hindi"}
-                      </span>
-                    </td>
-                    <td className="px-3 py-3" onClick={(ev) => ev.stopPropagation()}>
-                      <a className="link font-medium" href={phoneHref(e.phone)}>
-                        {prettyPhone(e.phone)}
-                      </a>
-                    </td>
-                    <td className="truncate px-3 py-3 font-normal text-ink-2">{INTERESTS[e.interest]?.en ?? e.interest}</td>
-                    <td className="hidden truncate px-3 py-3 font-normal text-ink-3 xl:table-cell">{e.message || "—"}</td>
-                    <td className="px-3 py-3">
-                      <StatusBadge status={e.status} />
-                    </td>
-                  </tr>
-                ))}
+                {rows.map((e) => {
+                  const warn = suspects.get(e.id);
+                  return (
+                    <tr
+                      key={e.id}
+                      onClick={() => setOpenId(e.id)}
+                      className={clsx(
+                        "cursor-pointer border-b border-line last:border-0 hover:bg-surface",
+                        openId === e.id && "bg-[var(--blue-50)] hover:bg-[var(--blue-50)]",
+                        picked.has(e.id) && "bg-surface",
+                        e.status === "new" && !warn && "font-semibold",
+                        warn && "text-ink-3",
+                      )}
+                    >
+                      <td className="px-3 py-3" onClick={(ev) => ev.stopPropagation()}>
+                        <input type="checkbox" checked={picked.has(e.id)} onChange={() => toggle(e.id)} aria-label={`Select ${e.name}`} className="size-4 accent-[var(--ink)]" />
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-3 text-ink-2" title={fullWhen(e.createdAt)}>
+                        {isFresh(e) && <span className="mr-1.5 inline-block size-2 rounded-full bg-[var(--blue)]" title="New since your last visit" />}
+                        {shortWhen(e.createdAt)}
+                      </td>
+                      <td className="truncate px-3 py-3">
+                        <button type="button" className={clsx("max-w-full truncate text-left hover:underline", warn ? "text-ink-3" : "text-ink")} onClick={() => setOpenId(e.id)}>
+                          {e.name}
+                        </button>
+                        <span className="block truncate text-xs font-normal text-ink-3">
+                          {warn ? <span className="font-semibold text-[var(--pink-ink)]">⚠ {warn}</span> : <>
+                            {e.town}
+                            {e.lang === "hi" && " · Hindi"}
+                            {repeats(e) > 0 && ` · ${repeats(e) + 1} enquiries`}
+                          </>}
+                        </span>
+                      </td>
+                      <td className="px-3 py-3" onClick={(ev) => ev.stopPropagation()}>
+                        <a className="link font-medium" href={phoneHref(e.phone)}>
+                          {prettyPhone(e.phone)}
+                        </a>
+                      </td>
+                      <td className="truncate px-3 py-3 font-normal text-ink-2">{INTERESTS[e.interest]?.en ?? e.interest}</td>
+                      <td className="hidden truncate px-3 py-3 font-normal text-ink-3 xl:table-cell">{e.message || "—"}</td>
+                      <td className="px-3 py-3">
+                        <StatusBadge status={e.status} />
+                        {e.followUp && e.status !== "closed" && (
+                          <span className={clsx("mt-1 block text-xs font-medium", isDue(e) ? "text-[var(--pink-ink)]" : "text-ink-3")}>Call {followUpLabel(e.followUp)}</span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
 
           {/* Phone list */}
           <ul className="card mt-4 divide-y divide-line overflow-hidden p-0 md:hidden">
-            {rows.map((e) => (
-              <li key={e.id}>
-                <button type="button" onClick={() => setOpenId(e.id)} className="flex w-full items-start gap-3 px-4 py-3 text-left active:bg-surface">
-                  <span className="min-w-0 flex-1">
-                    <span className={clsx("block truncate", e.status === "new" ? "font-semibold" : "font-medium")}>{e.name}</span>
-                    <span className="block truncate text-sm text-ink-3">
-                      {e.town} · {INTERESTS[e.interest]?.en ?? e.interest}
+            {rows.map((e) => {
+              const warn = suspects.get(e.id);
+              return (
+                <li key={e.id} className="flex items-stretch">
+                  <label className="flex items-center pl-4" onClick={(ev) => ev.stopPropagation()}>
+                    <input type="checkbox" checked={picked.has(e.id)} onChange={() => toggle(e.id)} aria-label={`Select ${e.name}`} className="size-5 accent-[var(--ink)]" />
+                  </label>
+                  <button type="button" onClick={() => setOpenId(e.id)} className="flex min-w-0 flex-1 items-start gap-3 px-3 py-3 text-left active:bg-surface">
+                    <span className="min-w-0 flex-1">
+                      <span className={clsx("block truncate", warn ? "text-ink-3" : e.status === "new" ? "font-semibold" : "font-medium")}>
+                        {isFresh(e) && <span className="mr-1.5 inline-block size-2 rounded-full bg-[var(--blue)]" />}
+                        {e.name}
+                      </span>
+                      <span className="block truncate text-sm text-ink-3">
+                        {warn ? <span className="font-semibold text-[var(--pink-ink)]">⚠ {warn}</span> : `${e.town} · ${INTERESTS[e.interest]?.en ?? e.interest}`}
+                      </span>
+                      <span className="block text-xs text-ink-3">
+                        {shortWhen(e.createdAt)}
+                        {e.followUp && e.status !== "closed" && <span className={clsx(isDue(e) && "font-semibold text-[var(--pink-ink)]")}> · Call {followUpLabel(e.followUp)}</span>}
+                      </span>
                     </span>
-                    <span className="block text-xs text-ink-3">{shortWhen(e.createdAt)}</span>
-                  </span>
-                  <StatusBadge status={e.status} />
-                </button>
-              </li>
-            ))}
+                    <StatusBadge status={e.status} />
+                  </button>
+                </li>
+              );
+            })}
           </ul>
 
           {pages > 1 && (
@@ -324,10 +462,13 @@ export function AdminInbox({ initial, error }: { initial: Enquiry[]; error: stri
           key={open.id}
           enquiry={open}
           position={openIndex >= 0 ? `${openIndex + 1} of ${shown.length}` : ""}
+          others={(byPhone.get(open.phone) ?? []).filter((o) => o.id !== open.id)}
           onPrev={openIndex > 0 ? () => setOpenId(shown[openIndex - 1].id) : undefined}
           onNext={openIndex >= 0 && openIndex < shown.length - 1 ? () => setOpenId(shown[openIndex + 1].id) : undefined}
+          onOpen={setOpenId}
           onClose={() => setOpenId(null)}
           onSave={(patch) => save(open.id, patch)}
+          onDelete={() => removeIds([open.id])}
         />
       )}
     </div>
