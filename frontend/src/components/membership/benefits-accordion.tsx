@@ -7,12 +7,12 @@ import type { Tone } from "@/lib/photos";
 export type BenefitItem = { id: string; tone: Tone; question: string; body: React.ReactNode };
 
 /**
- * Benefits per membership type. Items open independently, so opening one from a link
+ * Benefits per membership type, all closed at first. Items open independently, so opening one from a link
  * never moves the others. A link to #founder, #life, #women or #youth opens that item.
  * Closed text stays in the HTML.
  */
 export function BenefitsAccordion({ items }: { items: BenefitItem[] }) {
-  const [open, setOpen] = useState<string[]>([items[0].id]);
+  const [open, setOpen] = useState<string[]>([]);
 
   useEffect(() => {
     const show = (hash: string) => {
