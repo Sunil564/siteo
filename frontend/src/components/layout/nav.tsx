@@ -69,7 +69,7 @@ export function Nav() {
                 href={lp(lang, item.href)}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={clsx(
-                  "relative rounded-lg px-3.5 py-2.5 text-[0.975rem] font-medium transition-colors",
+                  "relative whitespace-nowrap rounded-lg px-2.5 py-2.5 text-[0.975rem] font-medium xl:px-3.5 transition-colors",
                   isActive(item.href)
                     ? "text-ink"
                     : "text-ink-2 hover:bg-surface hover:text-ink",
@@ -77,7 +77,7 @@ export function Nav() {
               >
                 {label(item.href, item.label)}
                 {isActive(item.href) && (
-                  <span className="absolute inset-x-3.5 -bottom-0.5 h-[3px] bg-[linear-gradient(90deg,var(--pink),var(--blue),var(--orange),var(--purple),var(--teal))]" />
+                  <span className="absolute inset-x-2.5 -bottom-0.5 xl:inset-x-3.5 h-[3px] bg-[linear-gradient(90deg,var(--pink),var(--blue),var(--orange),var(--purple),var(--teal))]" />
                 )}
               </Link>
             ))}

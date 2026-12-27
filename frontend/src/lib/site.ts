@@ -17,7 +17,7 @@ export const CONTACT = {
   // Calls only, no WhatsApp. Temporary number: change it here when the new one is ready.
   phoneDisplay: "+91 87920 43182",
   phoneHref: "tel:+918792043182",
-  email: "siteo@gmail.com",
+  email: "siteo.official@gmail.com",
   instagram: "siteo.official.in",
   instagramHref: "https://instagram.com/siteo.official.in",
   region: "Karnataka, India",
@@ -26,6 +26,7 @@ export const CONTACT = {
 export const NAV = [
   { href: "/about", label: "About" },
   { href: "/what-we-do", label: "What we do" },
+  { href: "/membership", label: "Membership" },
   { href: "/expo-2026", label: "Expo 2026" },
   { href: "/events", label: "Events" },
   { href: "/news", label: "News" },
@@ -35,6 +36,7 @@ export const NAV_HI: Record<string, string> = {
   "/": "होम",
   "/about": "हमारे बारे में",
   "/what-we-do": "हमारा काम",
+  "/membership": "सदस्यता",
   "/expo-2026": "एक्सपो 2026",
   "/events": "कार्यक्रम",
   "/news": "समाचार",

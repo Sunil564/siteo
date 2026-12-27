@@ -73,7 +73,7 @@ export function FiveWords({ size = "lg" }: { size?: "lg" | "sm" }) {
 }
 
 /** Closing band: the four ways to take part, each opening the enquiry form with that choice picked. */
-export function JoinBand({ lang = "en", soft = false }: { lang?: Lang; soft?: boolean }) {
+export function JoinBand({ lang = "en", soft = false, membership = false }: { lang?: Lang; soft?: boolean; membership?: boolean }) {
   const { WAYS_TO_JOIN } = getContent(lang);
   const t = (en: string, hi: string) => (lang === "hi" ? hi : en);
   return (
@@ -95,6 +95,11 @@ export function JoinBand({ lang = "en", soft = false }: { lang?: Lang; soft?: bo
               <Link href={lp(lang, "/contact")} className="btn btn-primary">
                 {t("Contact the team", "टीम से संपर्क करें")} <Arrow />
               </Link>
+              {membership && (
+                <Link href={lp(lang, "/membership")} className="btn btn-ghost">
+                  {t("Membership", "सदस्यता")} <Arrow />
+                </Link>
+              )}
             </div>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
